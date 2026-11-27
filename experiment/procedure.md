@@ -1,15 +1,25 @@
-1. In the "Concept" tab, read the basic theory of stripline and its comparison with microstrip.
-2. Click the "Formulas" tab to note down the exact TEM formulas used for stripline design.
-3. Click the "Design & Simulation" tab to open the design and simulation dashboard.
-4. Enter the design parameters (strip width W, ground spacing b, permittivity εr, loss tangent tanδ, line length L, load
-5. resistance Re(ZL), load reactance Im(ZL)) in the Design Parameters panel.
-6. Observe the live-calculated values updating automatically as you type in the parameters.
-7. Enter the simulation frequency range (f_start, f_stop) and the number of points in the Simulation bar.
-8. Click the "S-Parameters" button to run the S-parameter simulation.
-9. Observe the |S11| and |S21| (dB) graph, VSWR graph, and standing wave |V(z)| graph generated.
-10. Observe the reflection coefficient locus on the Smith Chart.
-11. Observe the equivalent circuit diagram along with its computed values.
-12. Click the "Field Distribution" button to run the field simulation.
-13. Move the frequency slider to observe the E-field, H-field, |V(z)|, and |I(z)| distribution at different frequencies.
-14. Change one design parameter at a time and re-run the simulation to observe its effect on the characteristic impedance and S-parameters.
-15. Record all observations and write a conclusion based on the results obtained.
+## Procedure
+
+1. In **Design parameters** select **Design · target Z₀** and enter: frequency **3 GHz**, target impedance **50 Ω**, dielectric constant **2.2**, ground spacing **3.2 mm**, physical length **30 mm**, and load **50 + j0 Ω**.
+
+2. Click **Update design** and note the calculated strip width **W**, characteristic impedance **Zc**, guided wavelength **λg**, and electrical length from the result cards.
+
+3. Select **Analysis · enter W**, enter the calculated strip width, and observe the resulting characteristic impedance. Compare it with the Design mode value.
+
+4. Explore **Cross-section** and **Top view** under **Stripline geometry**. Identify the conductor, dielectric, ground planes, and dimensions; switch the **E-field overlay** on and off.
+
+5. In **Simulation and characterization**, set **Start = 0.5 GHz**, **Stop = 6 GHz**, and **Points = 201**. Keep **Dielectric + conductor** as the loss model with **tan δ = 0.0009**, **t = 35 µm**, and **σ = 58 MS/m**.
+
+6. Click **Run simulation** to generate the results. Correct any highlighted inputs if a validation message appears.
+
+7. Open **S-Parameters** and examine the **S₁₁** and **S₂₁** plots, return loss, and insertion loss. Compare the results using different loss models if required.
+
+8. Open **Load & Impedance** and observe **ZL**, **Zin**, reflection coefficients, and **VSWR**. Compare matched, short-circuit, and open-circuit approximation settings.
+
+9. Open **Smith Chart** and inspect the reflection-coefficient traces and design-frequency marker for different load conditions.
+
+10. Open **Standing Waves** and change the frequency to observe the normalized voltage and current distributions along the stripline.
+
+11. Open **Equivalent circuit** and identify the distributed transmission-line representation and its **R′, L′, G′, C′** parameters and RLGC section.
+
+12. Open **Field distribution**; select **E-field**, **H-field**, or **Combined E + H**. Adjust frequency, position, and time phase (or use **Play/Pause/Reset**) to observe the field behaviour, and record your observations.
