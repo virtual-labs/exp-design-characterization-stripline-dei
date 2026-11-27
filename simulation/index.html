@@ -1,0 +1,1327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Stripline · Design & Characterization | Virtual Labs</title>
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--ink:#192b42;--sub:#64748b;--border:#dde5ee;--primary:#1766b1;--primary-light:#eef6fd;--nav:#10283f;--teal:#087a72;--shadow:0 3px 18px rgba(27,49,76,.045);--radius:12px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'Segoe UI',Inter,system-ui,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+header{height:64px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3vw,46px);gap:20px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand-symbol{width:38px;height:38px;border-radius:10px;background:var(--nav);color:white;display:grid;place-items:center;font-size:21px;font-weight:700}.brand-copy{line-height:1.2}.brand-copy strong{font-size:15px;letter-spacing:-.2px;display:block}.brand-copy small{color:var(--sub);font-size:11px;display:block;margin-top:3px}.head-meta{color:var(--sub);font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:#23a084}
+main{max-width:1500px;margin:auto;padding:24px clamp(16px,2.7vw,42px) 42px}.crumb{font-size:12px;color:var(--sub);margin-bottom:13px}.crumb b{color:var(--primary);font-weight:600}.intro{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:22px}.intro h1{font-size:clamp(23px,2.3vw,30px);letter-spacing:-.9px;line-height:1.25;margin:0 0 7px;font-weight:720}.intro p{margin:0;color:var(--sub);font-size:13.5px;max-width:720px}.outline{border:1px solid #c9d6e4;background:#fff;border-radius:8px;padding:9px 13px;color:#476079;font-weight:600;font-size:12px;white-space:nowrap}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--border);margin-bottom:24px;overflow:auto}.tab{border:0;background:none;padding:0 2px 13px;color:#667990;border-bottom:3px solid transparent;font-weight:600;white-space:nowrap;font-size:13px}.tab.active{color:var(--primary);border-color:var(--primary)}.tab-panel{display:none}.tab-panel.active{display:block}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}.section-head h2{margin:0;font-size:17px;letter-spacing:-.3px}.section-head span{font-size:12px;color:var(--sub)}.workspace{display:grid;grid-template-columns:minmax(290px,340px) minmax(0,1fr);gap:18px;align-items:start}.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}.panel-heading{padding:16px 19px;border-bottom:1px solid #e8edf4;display:flex;align-items:center;justify-content:space-between;gap:10px}.panel-heading h3{font-size:14px;margin:0;letter-spacing:-.15px}.panel-heading small{color:var(--sub);font-size:11px}.body{padding:17px 19px}.eyebrow{text-transform:uppercase;letter-spacing:1px;color:#7b8da2;font-weight:700;font-size:10px;margin-bottom:11px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 11px}.field label{font-size:11.5px;font-weight:650;color:#40566e;display:block;margin-bottom:5px}.input-wrap{display:flex;border:1px solid #d6e0e9;border-radius:7px;overflow:hidden;min-height:39px;background:#fff}.input-wrap:focus-within{border-color:#6b9ed2;box-shadow:0 0 0 3px #e7f2ff}.input-wrap input{width:100%;min-width:0;border:0;outline:0;padding:8px 9px;color:#20364e;background:transparent;font-weight:600}.unit{display:flex;align-items:center;border-left:1px solid #e7edf4;padding:0 8px;min-width:37px;justify-content:center;background:#f8fafc;color:#74869a;font-size:11px}.field.full{grid-column:1/-1}.helper{margin:6px 0 0;font-size:11px;color:var(--sub)}.divider{border:0;border-top:1px solid #e8edf4;margin:20px 0 17px}.switch-row{display:flex;gap:7px;margin-bottom:15px}.pill{border:1px solid #dce4ed;border-radius:7px;background:#fff;padding:7px 12px;color:#677b91;font-size:12px;font-weight:650;flex:1}.pill.active{color:var(--primary);border-color:#a7cee9;background:var(--primary-light)}.target{display:none}.target.active{display:block}.action{width:100%;border:0;border-radius:8px;padding:12px 14px;background:var(--primary);color:white;font-weight:700;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:17px}.action.secondary{background:#eaf3fc;color:#1c619a;margin-top:9px}.action:hover{filter:brightness(.96)}.error{color:#b02f39;font-size:11px;min-height:16px;margin-top:7px}.soft-note{padding:11px 12px;border-radius:8px;background:#f4f8fc;color:#5a728b;font-size:11.5px;border:1px solid #e0eaf4;margin-top:14px}.right{display:grid;gap:17px}.geometry-wrap{padding:7px 18px 12px}.geometry-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0 0}.seg{display:flex;background:#f0f4f8;padding:3px;border-radius:8px;gap:2px}.seg button{border:0;background:transparent;padding:7px 12px;color:#6f8197;border-radius:6px;font-weight:650;font-size:11px}.seg button.active{background:#fff;color:var(--primary);box-shadow:0 1px 4px #cedbe7}.mini-legend{display:flex;gap:14px;color:#70839a;font-size:11px;flex-wrap:wrap}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}.geo-stage{width:100%;min-height:255px;display:flex;align-items:center;justify-content:center;padding:0 8px}.geo-stage svg{display:block;max-width:100%;width:850px;height:250px}.geo-foot{border-top:1px solid #edf0f4;padding:10px 3px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;color:#698095;font-size:11px}.metric-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 15px;box-shadow:var(--shadow);min-width:0}.metric .name{font-size:11px;color:#72859a;margin-bottom:5px}.metric strong{font-size:23px;letter-spacing:-.7px;font-weight:730;white-space:nowrap}.metric .suffix{color:#8593a4;font-size:11px;margin-left:3px}.metric .detail{font-size:10px;color:#8799aa;margin-top:6px}.metric.primary{border-top:3px solid var(--primary);padding-top:12px}.simulation{margin-top:21px}.sim-body{padding:18px 20px}.sim-form{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}.sim-inputs{display:flex;gap:12px;flex-wrap:wrap}.compact{display:flex;align-items:center;gap:6px;color:#64748b;font-size:12px}.compact input{width:85px;background:#f9fbfd;border:1px solid #dbe4ee;border-radius:7px;padding:8px;color:#19364d}.run-btn{background:#1766b1;border:none;color:#fff;border-radius:8px;padding:10px 16px;font-weight:700;font-size:12px}.result-tabs{display:flex;gap:22px;border-bottom:1px solid #e5ebf2;margin-top:21px;overflow:auto}.result-tab{padding:0 0 12px;border:0;border-bottom:2px solid transparent;background:none;color:#7c8da1;font-size:12px;font-weight:600;white-space:nowrap}.result-tab.active{color:var(--primary);border-color:var(--primary)}.result-area{margin-top:16px;min-height:258px}.empty{height:240px;border:1px dashed #d7e1eb;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#7b8da1;background:#fbfcff;text-align:center;gap:8px}.empty strong{font-size:13px;color:#536981}.empty span{font-size:11px}.chart-wrap{display:none}.chart-wrap.active{display:block}.chart-wrap svg{width:100%;max-height:285px;display:block}.chart-note{font-size:11px;color:#8190a1;margin-top:7px}.content-card{padding:24px;background:white;border:1px solid var(--border);border-radius:12px;max-width:980px}.content-card h2{font-size:20px;margin:0 0 10px}.content-card p{color:#62758b;max-width:740px}.content-card .formula{background:#f3f7fc;padding:18px;border-radius:9px;font-size:18px;color:#1a609b;margin:17px 0}.footnote{color:#7c8da0;font-size:11px;margin-top:15px}.view-note{font-size:11px;background:#fffbeb;color:#9b6d17;padding:8px 11px;border-radius:7px}
+@media(max-width:1050px){.workspace{grid-template-columns:minmax(280px,315px) minmax(0,1fr)}.metric-row{grid-template-columns:repeat(2,minmax(0,1fr))}.mini-legend{display:none}}@media(max-width:760px){header{padding:0 16px}.head-meta{display:none}main{padding:20px 14px 35px}.intro{flex-direction:column}.outline{display:none}.workspace{grid-template-columns:1fr}.metric-row{grid-template-columns:repeat(2,minmax(0,1fr))}.geo-stage{min-height:195px}.geo-stage svg{height:auto;min-height:185px}.sim-form{align-items:stretch}.sim-inputs{gap:8px}.run-btn{width:100%}.tabs{gap:18px}}@media(max-width:390px){.metric strong{font-size:19px}.panel-heading{padding:13px 14px}.body{padding:14px}.geo-stage{padding:0}}
+/* Phase 1 additions: inline validation */
+.ferr{color:#b02f39;font-size:11px;margin-top:4px;line-height:1.35}.ferr:empty{display:none}.input-wrap.bad{border-color:#d9868d}.input-wrap.bad:focus-within{box-shadow:0 0 0 3px #fde8ea}
+/* Phase 2 additions: geometry visualization */
+.geometry-toolbar{flex-wrap:wrap}.geo-ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ef-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid #dce4ed;border-radius:7px;background:#fff;padding:7px 11px;color:#677b91;font-size:11px;font-weight:650}
+.ef-toggle.on{color:var(--primary);border-color:#a7cee9;background:var(--primary-light)}
+.ef-sw{width:24px;height:13px;border-radius:7px;background:#cbd5e1;position:relative;transition:background .15s}.ef-sw::after{content:'';position:absolute;top:2px;left:2px;width:9px;height:9px;border-radius:50%;background:#fff;transition:left .15s}
+.ef-toggle.on .ef-sw{background:var(--primary)}.ef-toggle.on .ef-sw::after{left:13px}
+.geo-stage svg.g2{width:100%;max-width:none;height:auto;min-height:0}
+.g2 text{font-family:inherit}.g2 text.halo{paint-order:stroke;stroke:#e8f5f8;stroke-width:4px;stroke-linejoin:round}.g2.ef text.halo{stroke-width:8px}
+.vs{border-top:1px solid #edf0f4;margin-top:10px;padding-top:9px;font-size:12px;color:#5a728b}.vs summary{cursor:pointer;font-weight:650;color:var(--primary)}
+.vs-body{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:10px 0 4px}.vs-svg{width:100%;max-width:300px;flex:0 0 auto}.vs-body ul{margin:0;padding-left:18px;flex:1 1 260px;line-height:1.6}.vs-body li{margin-bottom:5px}
+/* Phase 3 additions: simulation settings, results, charts, Smith chart */
+.sim-settings{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;margin-top:12px}.sim-settings .lbl{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7b8da2}
+.compact select{background:#f9fbfd;border:1px solid #dbe4ee;border-radius:7px;padding:8px;color:#19364d}.compact input:disabled,.compact select:disabled{opacity:.45;cursor:not-allowed}.compact input.bad{border-color:#d9868d;background:#fff7f8}
+#simMsg:empty{display:none}#simMsg{margin-top:12px;display:grid;gap:6px}.sim-err{background:#fdeef0;color:#9f2531;border:1px solid #f3c4c9;border-radius:7px;padding:8px 11px;font-size:12px}.sim-warn{background:#fffbeb;color:#8a6212;border-radius:7px;padding:8px 11px;font-size:11.5px;margin-top:8px}
+.result-tabs{gap:18px}.sec-h{font-size:13px;font-weight:700;color:#304861;margin:2px 0 10px}.sec-h span{font-weight:500;color:#7a8a9c;font-size:11.5px}
+.rcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}.rcard{border:1px solid #e3eaf2;background:#fbfdff;border-radius:9px;padding:9px 11px;min-width:0}.rk{font-size:10.5px;color:#7b8da2;font-weight:650;line-height:1.3}.rv{font-size:16.5px;font-weight:700;color:#1c3550;margin:2px 0;overflow-wrap:anywhere}.rs{font-size:10.5px;color:#8392a4;line-height:1.35}
+.ch-h{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12.5px;font-weight:700;color:#304861;margin:18px 0 4px}.lg{display:flex;gap:14px;font-weight:500;color:#64788e;font-size:11.5px}.lg-n{font-weight:500;color:#8392a4;font-size:11px;margin-left:auto}
+svg.ch{display:block;width:100%;height:auto;max-width:100%;touch-action:pan-y}.ro{font-size:11.5px;color:#4c6279;background:#f6f9fc;border-radius:7px;padding:6px 10px;margin-top:4px;min-height:30px}.chart-note{font-size:11px;color:#8190a1;margin-top:8px;line-height:1.5}
+.pre{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:11.5px;color:#64788e}.pre-btn{border:1px solid #dce4ed;border-radius:7px;background:#fff;padding:6px 10px;color:#4b647c;font-size:11px;font-weight:650}.pre-btn:hover{border-color:#a7cee9;background:var(--primary-light)}
+.defs{font-size:11.5px;color:#5a728b;background:#f6f9fc;border-radius:8px;padding:10px 13px;margin-top:12px}.defs ul{margin:6px 0 0;padding-left:18px;line-height:1.55}
+.sm-wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}.sm-chart{flex:0 0 auto;max-width:100%}.sm-chart svg{display:block;max-width:100%;height:auto}.sm-side{flex:1 1 250px;min-width:0}.sm-ctl{display:grid;gap:9px}.chk{display:flex;align-items:center;gap:7px;font-size:12px;color:#4b647c}.sm-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:#7a8a9c;margin:12px 0 8px}.sm-readout{line-height:1.6}.sm-h{font-weight:700;color:#304861;margin-bottom:4px}.sm-ro{margin-top:6px;overflow-wrap:anywhere}
+.sw-ctl{background:#f6f9fc;border-radius:9px;padding:10px 13px;margin-bottom:12px}.sw-ctl label{font-size:12px;color:#4b647c;display:block;margin-bottom:6px}.sw-ctl input[type=range]{width:100%;accent-color:var(--primary)}.sw-lim{display:flex;justify-content:space-between;font-size:10.5px;color:#8392a4}
+@media(max-width:760px){.sim-settings label.compact{flex:1 1 140px}.rcards{grid-template-columns:repeat(2,minmax(0,1fr))}.rv{font-size:15px}.sim-form .compact,.sim-settings .compact{white-space:nowrap}.compact input,.compact select{flex:1 1 70px;width:auto;min-width:70px}.sim-inputs label.compact{flex:1 1 150px}.sim-settings label.compact{flex:1 1 150px}}
+
+
+/* Final educational addition: one-section distributed RLGC circuit */
+.rlgc-section{border:1px solid #dce6f1;background:#fbfdff;border-radius:11px;padding:14px 15px 12px;margin:16px 0 17px}
+.rlgc-section .sec-h{margin:0 0 3px;font-size:14px}
+.rlgc-intro{color:#6a7f96;font-size:11.5px;line-height:1.5;margin:0 0 8px}
+.rlgc-diagram{display:block;width:100%;height:auto;max-width:940px;margin:auto}
+.rlgc-mobile-diagram{display:none}
+.rlgc-diagram text,.rlgc-mobile-diagram text{font-family:'Segoe UI',Inter,system-ui,Arial,sans-serif}
+.rlgc-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:9px 0 0}
+.rlgc-val{padding:9px 10px;border:1px solid #e3eaf2;background:white;border-radius:8px;min-width:0}
+.rlgc-val-label{font-size:10.5px;color:#607992;font-weight:650}
+.rlgc-val-num{font-size:14px;color:#1d4568;font-weight:700;margin:2px 0;overflow-wrap:anywhere}
+.rlgc-val-sub{font-size:10px;color:#8294a6}
+.rlgc-note{font-size:11px;color:#627991;line-height:1.55;margin:11px 1px 0}
+@media(max-width:600px){.rlgc-diagram{display:none}.rlgc-mobile-diagram{display:block;width:100%;height:auto;max-width:340px;margin:0 auto}}
+@media(max-width:760px){.rlgc-section{padding:10px 8px}.rlgc-values{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.rlgc-diagram{min-width:0}.rlgc-intro{margin-left:4px}.rlgc-note{margin:10px 4px 0}}
+/* PHASE 4 — Field distribution tab */
+.fld{display:grid;gap:12px}.fld-top{display:grid;gap:10px}.fld-c{background:#f6f9fc;border-radius:9px;padding:9px 12px;min-width:0}
+.fld-c label,.fld-k{display:block;font-size:12px;color:#4b647c;margin-bottom:6px}.fld-c label b{color:#1c3550}.fld-c label span{color:#2b5f8c;font-weight:600}
+.fld-c input[type=range]{width:100%;accent-color:var(--primary)}.fld-c .seg{width:max-content;max-width:100%}.fld-c .seg button{padding:7px 10px;font-size:11.5px;white-space:nowrap}
+.fld-sub{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:10.5px;color:#8392a4;margin-top:2px}.fld-sub span:nth-child(2){text-align:center;flex:1 1 auto;min-width:0}
+.fld-link{border:0;background:none;color:#1c619a;font-size:10.5px;font-weight:650;padding:2px 0;cursor:pointer;text-decoration:underline;white-space:nowrap}
+.fld-btns{display:flex;gap:6px;flex-wrap:wrap}.fld-btn{border:1px solid #cfdceb;background:#fff;color:#1c619a;border-radius:7px;padding:7px 12px;font-size:12px;font-weight:650;cursor:pointer}.fld-btn[aria-pressed=true]{background:#eaf3fc;border-color:#8fbce0}
+.fld-btn:focus-visible,.fld-link:focus-visible,.fld-c .seg button:focus-visible,.fld-c input:focus-visible{outline:2px solid #1766b1;outline-offset:2px}
+.fld-case{font-size:12px;color:#3f5870;background:#f4f8fc;border:1px solid #e0eaf4;border-radius:8px;padding:8px 12px;line-height:1.45}.fld-case b{color:#1c3550}
+.fld-main,.fld-bot{display:grid;gap:12px;align-items:start}.fld-fig{border:1px solid #e2edf4;background:#fbfdff;border-radius:10px;padding:8px 8px 8px;min-width:0}
+.fld-fig svg{display:block;width:100%;height:auto;max-width:100%}.fsvg text{font-family:inherit}.fsvg text.halo{paint-order:stroke;stroke:#e8f5f8;stroke-width:5px;stroke-linejoin:round}
+.fld-capw{margin:6px 4px 0}.fld-cap{display:block;font-size:11.5px;font-weight:650;line-height:1.4}.fld-cap.e{color:#1475aa}.fld-cap.h{color:#7b3fb0}
+.fld-lg .key{flex:none}.fld-lt{font-size:11px;color:#5a728b;margin:0 4px 4px;line-height:1.4}.fld-lg{margin-top:6px}.fld .rcards{grid-template-columns:repeat(3,minmax(0,1fr))}.fld .rv{font-size:15px}
+@media(max-width:760px){.fld-lg{flex-direction:column;align-items:flex-start;gap:3px}.fld .rcards{grid-template-columns:repeat(2,minmax(0,1fr))}.fld-c .seg{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.fld *{transition:none!important;animation:none!important}}
+/* PHASE 5 — result tabs wrap on narrow screens instead of scrolling out of view */
+@media(max-width:560px){.result-tabs{flex-wrap:wrap;gap:2px 16px;overflow:visible}.result-tab{padding-bottom:8px}}
+
+/* UI-only: Option 1 compact two-line lab branding. No simulation changes. */
+.labbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 70px;
+  padding: 0 30px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f1;
+  gap: 0;
+}
+.lab-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: #16243a;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+.lab-brand .mw {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #2a62b6, #1a4a96);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: -.04em;
+  flex-shrink: 0;
+}
+.lab-brand-copy { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; gap: 4px; }
+.lab-brand-copy strong { display: block; font-size: 18px; font-weight: 700; color: #16243a; }
+.lab-experiment-title { margin: 0; font-size: 12.5px; line-height: 1.3; font-weight: 400; color: #64748b; letter-spacing: 0; }
+main { padding-top: 18px; }
+@media (max-width: 760px) {
+  .labbar { min-height: 66px; height: auto; padding: 10px 14px; }
+  .lab-brand { gap: 10px; }
+  .lab-brand .mw { width: 40px; height: 40px; }
+  .lab-brand-copy strong { font-size: 16px; }
+  .lab-experiment-title { font-size: 11.5px; }
+  main { padding-top: 14px; }
+}
+</style>
+</head>
+<body>
+<header class="labbar">
+  <div class="lab-brand">
+    <span class="mw" aria-hidden="true">µW</span>
+    <div class="lab-brand-copy">
+      <strong>Microwave Virtual Lab</strong>
+      <h1 class="lab-experiment-title">Design and Characterization of Stripline</h1>
+    </div>
+  </div>
+</header>
+<main>
+
+<section id="design" class="tab-panel active">
+<div class="workspace">
+<aside class="panel"><div class="panel-heading"><h3>Design parameters</h3><small>STEP 01</small></div><div class="body">
+<div class="eyebrow">Calculator mode</div><div class="switch-row"><button class="pill active" data-mode="synth">Design · target Z₀</button><button class="pill" data-mode="analyse">Analysis · enter W</button></div><p class="helper" id="modeHelp" style="margin:-4px 0 14px"></p>
+<div class="form-grid"><div class="field"><label for="freq">Design frequency</label><div class="input-wrap"><input type="number" id="freq" value="3" step="0.1" min="0.01"><span class="unit">GHz</span></div></div><div class="field target active" id="targetBox"><label for="targetZ">Target impedance</label><div class="input-wrap"><input type="number" id="targetZ" value="50" step="1" min="1"><span class="unit">Ω</span></div></div><div class="field target" id="widthBox"><label for="width">Strip width (W)</label><div class="input-wrap"><input type="number" id="width" value="2.66" step="0.01" min="0.01"><span class="unit">mm</span></div></div><div class="field"><label for="er">Dielectric constant (εr)</label><div class="input-wrap"><input type="number" id="er" value="2.2" min="1" step="0.1"><span class="unit">—</span></div></div><div class="field"><label for="b">Ground spacing (b)</label><div class="input-wrap"><input type="number" id="b" value="3.2" step="0.1" min="0.01"><span class="unit">mm</span></div></div><div class="field"><label for="len">Physical length (L)</label><div class="input-wrap"><input type="number" id="len" value="30" step="1" min="0.01"><span class="unit">mm</span></div></div></div>
+<hr class="divider"/><div class="eyebrow">Optional · termination</div><div class="form-grid"><div class="field"><label for="loadR">Load resistance</label><div class="input-wrap"><input type="number" id="loadR" value="50" step="1"><span class="unit">Ω</span></div></div><div class="field"><label for="loadX">Load reactance</label><div class="input-wrap"><input type="number" id="loadX" value="0" step="1"><span class="unit">Ω</span></div></div></div>
+<button class="action" id="calculate">↻ &nbsp;Update design</button><div id="error" class="error" role="status"></div><div id="warn" class="view-note" style="display:none;margin-top:10px"></div><div class="soft-note"><strong style="color:#4e6982">Learning goal</strong><br>Compare width, dielectric constant and ground spacing to understand what determines stripline impedance.</div></div></aside>
+<div class="right">
+<div class="panel"><div class="panel-heading"><h3>Stripline geometry</h3><small>STEP 02 · LIVE PREVIEW</small></div><div class="geometry-wrap"><div class="geometry-toolbar"><div class="geo-ctl"><div class="seg" role="group" aria-label="Geometry view"><button class="active" data-view="cross">Cross-section</button><button data-view="top">Top view</button></div><button type="button" class="ef-toggle" id="efToggle" role="switch" aria-checked="false"><span class="ef-sw" aria-hidden="true"></span>E-field overlay</button></div><div class="mini-legend"><span><i class="key" style="background:#c99d5a"></i>Conductor</span><span><i class="key" style="background:#b8dce6"></i>Dielectric</span><span><i class="key" style="background:#7c91a7"></i>Ground</span></div></div><div class="geo-stage" id="geo"></div><div class="geo-foot"><span>Centered conductor between two ground planes</span><span id="geo-caption">Uniform dielectric · TEM approximation</span></div><details class="vs"><summary>How is stripline different from microstrip?</summary><div class="vs-body"><svg class="vs-svg" viewBox="0 0 300 134" role="img" aria-label="Microstrip for comparison: a strip on the surface of a substrate above a single ground plane, with air above it"><rect x="20" y="64" width="260" height="38" fill="#e8f5f8"/><rect x="20" y="102" width="260" height="10" rx="2" fill="#7c91a7"/><rect x="128" y="58" width="44" height="6" rx="2" fill="#c89243" stroke="#a87630"/><path d="M150 64V100M138 64V100M162 64V100" stroke="#1475aa" stroke-width="1.3" fill="none"/><path d="M144 58Q120 32 100 40M156 58Q180 32 200 40" stroke="#1475aa" stroke-width="1.3" stroke-dasharray="3 3" fill="none"/><text x="150" y="20" font-size="11" text-anchor="middle" fill="#5a7189">Air above (εr = 1)</text><text x="26" y="82" font-size="11" fill="#2b7284" font-weight="600">Substrate εr</text><text x="150" y="128" font-size="11" text-anchor="middle" fill="#5a7189">Single ground plane</text><text x="276" y="54" font-size="11" text-anchor="end" fill="#8a5f1e" font-weight="700">Strip on surface</text></svg><ul><li><b>Stripline</b> (shown above): the strip is buried midway between two ground planes in one dielectric. The field is strongly confined between the two ground planes, ε<sub>eff</sub> = ε<sub>r</sub> and an ideal uniform stripline supports pure TEM propagation with negligible direct radiation (practical discontinuities and transitions — connectors, bends, vias, gaps — can still radiate).</li><li><b>Microstrip</b> (drawn here): the strip sits on the surface over one ground plane with air above. The field is partly in air, so ε<sub>eff</sub> &lt; ε<sub>r</sub> and propagation is only quasi-TEM.</li></ul></div></details></div></div>
+<div class="metric-row"><div class="metric primary"><div class="name">Characteristic impedance</div><div><strong id="m-z">50.0</strong><span class="suffix">Ω</span></div><div class="detail" id="m-z-note">Target design</div></div><div class="metric"><div class="name" id="m-wname">Required strip width</div><div><strong id="m-w">—</strong><span class="suffix">mm</span></div><div class="detail" id="m-wnote">Conductor width (W)</div></div><div class="metric"><div class="name">Guided wavelength</div><div><strong id="m-lam">—</strong><span class="suffix">mm</span></div><div class="detail">At design frequency</div></div><div class="metric"><div class="name">Electrical length</div><div><strong id="m-theta">—</strong><span class="suffix">deg</span></div><div class="detail" id="m-theta-note">For selected physical length</div></div></div><div class="metric-row"><div class="metric"><div class="name">Quarter wavelength</div><div><strong id="m-q">—</strong><span class="suffix">mm</span></div><div class="detail">λg/4</div></div><div class="metric"><div class="name">Half wavelength</div><div><strong id="m-h">—</strong><span class="suffix">mm</span></div><div class="detail">λg/2</div></div><div class="metric"><div class="name">Phase velocity</div><div><strong id="m-vp">—</strong><span class="suffix" id="m-vp-s">m/s</span></div><div class="detail">v<sub>p</sub> = c₀/√εr</div></div><div class="metric"><div class="name">Propagation delay</div><div><strong id="m-td">—</strong><span class="suffix">ps</span></div><div class="detail">t<sub>d</sub> = L / v<sub>p</sub></div></div></div>
+</div></div>
+<div class="panel simulation"><div class="panel-heading"><h3>Simulation and characterization</h3><small>STEP 03 · EXPLORE</small></div><div class="sim-body"><div class="sim-form"><div class="sim-inputs"><label class="compact">Start <input type="number" id="fstart" value="0.5" step="0.1" min="0.01"> GHz</label><label class="compact">Stop <input type="number" id="fstop" value="6" step="0.1" min="0.02"> GHz</label><label class="compact">Points <input type="number" id="points" value="201" step="10" min="11" max="2001"></label></div><button class="run-btn" id="run">▶ &nbsp;Run simulation</button></div>
+<div class="sim-settings" role="group" aria-label="Simulation settings (loss model)"><span class="lbl">Loss model</span><label class="compact"><select id="lossMode" aria-label="Loss model"><option value="full" selected>Dielectric + conductor</option><option value="dielectric">Dielectric only</option><option value="lossless">Lossless (ideal)</option></select></label><label class="compact">tan δ <input type="number" id="tand" value="0.0009" step="0.0001" min="0"></label><label class="compact">Conductor t <input type="number" id="tcond" value="35" step="1" min="0.1"> µm</label><label class="compact">σ <input type="number" id="sigma" value="58" step="1" min="1"> MS/m</label></div>
+<div id="simMsg" aria-live="polite"></div>
+<div class="result-tabs" role="tablist" aria-label="Simulation results"><button class="result-tab active" data-result="sparams">S-Parameters</button><button class="result-tab" data-result="load">Load &amp; Impedance</button><button class="result-tab" data-result="smith">Smith Chart</button><button class="result-tab" data-result="swr">Standing Waves</button><button class="result-tab" data-result="circuit">Equivalent circuit</button><button class="result-tab" data-result="field">Field distribution</button></div><div class="result-area" id="result"><div class="empty"><div style="font-size:31px;opacity:.5">▤</div><strong>Ready to explore your stripline</strong><span>Set design parameters and select Run simulation</span></div></div><div class="footnote">Model: uniform symmetric stripline treated as a TEM transmission line. The characteristic impedance Z<sub>c</sub> is real and is calculated for a zero-thickness strip (t = 0). Attenuation γ = α + jβ with α = α<sub>c</sub> + α<sub>d</sub>: α<sub>d</sub> = β·tanδ/2 (low-loss approximation) and α<sub>c</sub> from Howe's published finite-thickness stripline approximations (Pozar, <i>Microwave Engineering</i>, §3.7), which agree with an independent field solution to within ≈7 % for 0.002 ≤ t/b ≤ 0.02 (≈15 % up to t/b = 0.05); the published branches can differ by up to ≈15 % near √ε<sub>r</sub>·Z<sub>c</sub> = 120 Ω across the supported thickness range. S-parameters use 50 Ω reference ports; load reflection and input impedance are referred to Z<sub>c</sub>. Higher-order modes (the sweep is blocked near the estimated cutoff), dispersion, surface roughness and discontinuities are not modelled. The Field distribution tab shows illustrative, normalised TEM E/H patterns driven by the same V(z), I(z) phasors — not a full-wave solution, with no V/m or A/m values.</div></div></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let mode='synth',view='cross',resultTab='sparams',ran=false;let P={};
+/* ───────────────────────────────────────────────────────────────
+   PHASE 1 — STRIPLINE DESIGN CALCULATOR (pure functions, no DOM)
+   Impedance model (the ONLY model used by Design and Analysis):
+     Cohn thin-strip symmetric stripline, curve-fit form given in
+     D. M. Pozar, Microwave Engineering, 4th ed., Eq. (3.179)-(3.180):
+        Z0 = 30*pi/sqrt(er) * b/(We + 0.441*b)
+        We/b = W/b                      , W/b >= 0.35
+        We/b = W/b - (0.35 - W/b)^2     , W/b <  0.35
+     Inverse (exact algebraic inverse of the same fit):
+        x = 30*pi/(sqrt(er)*Z0) - 0.441
+        W/b = x                         , x >= 0.35
+        W/b = 0.85 - sqrt(0.6 - x)      , x <  0.35
+     Assumes t = 0, centred strip, homogeneous dielectric, TEM.
+     Checked against the exact elliptic-integral (Cohn) solution:
+     |error| <= 1.4 % for 0.10 <= W/b <= 10; the fit is NOT valid
+     below W/b ~ 0.05 (it saturates at 295.9/sqrt(er) ohm), so
+     W/b is restricted to [0.10, 10].
+   Tested by tests/stripline_tests.js, which extracts this block.
+──────────────────────────────────────────────────────────────── */
+/* STRIPLINE_CALC_BEGIN */
+var SL = (function(){
+  'use strict';
+  var C0 = 299792458;                       // m/s (exact)
+  var WB_MIN = 0.10, WB_MAX = 10;           // validated W/b window of the Z0 model
+  var ER_MIN = 1,  ER_MAX = 20;             // supported homogeneous dielectrics
+  var B_MIN = 0.05, B_MAX = 50;             // mm
+  var F_MAX = 100;                          // GHz
+  var L_MAX = 1000;                         // mm
+  var LABEL = {f:'Design frequency', Z0:'Target impedance', W:'Strip width', er:'Permittivity',
+               b:'Ground spacing', len:'Line length', tand:'Loss tangent', ZLr:'Load Re(ZL)', ZLi:'Load Im(ZL)'};
+
+  function fmt(x, d){ return String(+x.toFixed(d === undefined ? 3 : d)); }
+
+  /* Forward model. W, b in the same unit (mm). Returns ohm, or NaN for non-physical input. */
+  function calcZ0(W, b, er){
+    if(!(Number.isFinite(W) && Number.isFinite(b) && Number.isFinite(er)) || W <= 0 || b <= 0 || er < 1) return NaN;
+    var wb = W / b;
+    var we_b = wb >= 0.35 ? wb : wb - Math.pow(0.35 - wb, 2);
+    return (30 * Math.PI / Math.sqrt(er)) / (we_b + 0.441);
+  }
+
+  /* Inverse of the same model -> W/b (closed form). NaN if no positive solution. */
+  function wbFromZ0(Z0, er){
+    if(!(Number.isFinite(Z0) && Number.isFinite(er)) || Z0 <= 0 || er < 1) return NaN;
+    var x = 30 * Math.PI / (Math.sqrt(er) * Z0) - 0.441;
+    var wb;
+    if(x >= 0.35) wb = x;
+    else { var d = 0.6 - x; if(d < 0) return NaN; wb = 0.85 - Math.sqrt(d); }
+    return wb > 0 ? wb : NaN;
+  }
+
+  /* Independent numerical inverse (bisection on the same forward model) - used for cross-checking. */
+  function wbFromZ0Bisect(Z0, er){
+    var lo = 1e-6, hi = 1e4;
+    if(calcZ0(lo, 1, er) < Z0 || calcZ0(hi, 1, er) > Z0) return NaN;
+    for(var i = 0; i < 200; i++){
+      var mid = 0.5 * (lo + hi);
+      if(calcZ0(mid, 1, er) > Z0) lo = mid; else hi = mid;   // Z0 decreases as W/b grows
+    }
+    return 0.5 * (lo + hi);
+  }
+
+  /* Z0 range the model supports for a given er (W/b in [WB_MIN, WB_MAX]). */
+  function z0Range(er){ return {min: calcZ0(WB_MAX, 1, er), max: calcZ0(WB_MIN, 1, er)}; }
+
+  /* Ideal TEM propagation. f in GHz, L in mm. SI internally. */
+  function propagation(fGHz, er, Lmm){
+    var f = fGHz * 1e9, L = Lmm * 1e-3;
+    var vp = C0 / Math.sqrt(er);              // m/s
+    var lam = vp / f;                         // m   (= c0 / (f sqrt(er)))
+    return {
+      vp: vp, lamg_m: lam, lamg_mm: lam * 1e3,
+      quarter_mm: lam * 1e3 / 4, half_mm: lam * 1e3 / 2,
+      beta: 2 * Math.PI / lam,                // rad/m
+      theta_deg: 360 * L / lam,
+      td_ps: L / vp * 1e12,
+      L_over_lamg: L / lam
+    };
+  }
+
+  /* Estimated first higher-order-mode cutoff (GHz): fc = c0 / (2 sqrt(er) (W + pi*b/4)). W, b in mm. */
+  function cutoffGHz(Wmm, bmm, er){
+    return C0 / (2 * Math.sqrt(er) * (Wmm * 1e-3 + Math.PI * bmm * 1e-3 / 4)) / 1e9;
+  }
+
+  /* Parse one raw field value (string from an <input>, or a number). badInput = browser flagged unparsable text. */
+  function parse(v, badInput){
+    if(badInput) return {err: 'Not a valid number.'};
+    if(v === null || v === undefined) return {err: 'Required — enter a value.'};
+    var n;
+    if(typeof v === 'number') n = v;
+    else if(typeof v === 'string'){
+      var t = v.trim();
+      if(t === '') return {err: 'Required — enter a value.'};
+      n = Number(t);
+    } else return {err: 'Not a valid number.'};
+    if(Number.isNaN(n)) return {err: 'Not a valid number.'};
+    if(!Number.isFinite(n)) return {err: 'Must be a finite number.'};
+    return {v: n};
+  }
+
+  function rangeErr(key, v){
+    switch(key){
+      case 'f':    return (v > 0 && v <= F_MAX) ? '' : 'Must be greater than 0 and at most ' + F_MAX + ' GHz.';
+      case 'Z0':   return v > 0 ? '' : 'Must be greater than 0 Ω.';
+      case 'W':    return v > 0 ? '' : 'Must be greater than 0 mm.';
+      case 'er':   return (v >= ER_MIN && v <= ER_MAX) ? '' : 'Must be between ' + ER_MIN + ' and ' + ER_MAX + ' (εr < 1 is not a physical dielectric).';
+      case 'b':    return (v >= B_MIN && v <= B_MAX) ? '' : 'Must be between ' + B_MIN + ' and ' + B_MAX + ' mm.';
+      case 'len':  return (v > 0 && v <= L_MAX) ? '' : 'Must be greater than 0 and at most ' + L_MAX + ' mm.';
+      case 'tand': return (v >= 0 && v <= 1) ? '' : 'Must be between 0 and 1.';
+      case 'ZLr':  return v >= 0 ? '' : 'Must be ≥ 0 Ω (passive load).';
+      default:     return '';
+    }
+  }
+
+  /* Validate + solve.  raw: {f,Z0,W,er,b,len,tand,ZLr,ZLi} (strings or numbers); mode: 'design'|'analysis';
+     bad: {key:true} for inputs the browser reports as unparsable.
+     Nothing is defaulted: a blank/zero/invalid field is reported, never replaced. */
+  function solve(raw, mode, bad, simKeysArg){
+    bad = bad || {}; raw = raw || {};
+    var errors = {}, simErrors = {}, warnings = [], v = {}, out = {};
+    var calcKeys = ['f', 'er', 'b', 'len'].concat(mode === 'design' ? ['Z0'] : ['W']);
+    var simKeys = simKeysArg || ['tand', 'ZLr', 'ZLi'];   // termination/simulation-only inputs (do not affect the calculator)
+    function take(key, target){
+      var p = parse(raw[key], bad[key]);
+      if(p.err){ target[key] = p.err; return; }
+      var r = rangeErr(key, p.v);
+      if(r){ target[key] = r; return; }
+      v[key] = p.v;
+    }
+    calcKeys.forEach(function(k){ take(k, errors); });
+    simKeys.forEach(function(k){ take(k, simErrors); });
+
+    var haveGeom = v.er !== undefined && v.b !== undefined;
+    if(mode === 'design' && v.Z0 !== undefined && haveGeom){
+      var wb = wbFromZ0(v.Z0, v.er), zr = z0Range(v.er);
+      if(!(wb >= WB_MIN * (1 - 1e-9) && wb <= WB_MAX * (1 + 1e-9))){
+        errors.Z0 = 'No solution for εr = ' + fmt(v.er, 3) + ': the supported range is ' + fmt(zr.min, 1) + '–' + fmt(zr.max, 1) +
+                    ' Ω (' + WB_MIN + ' ≤ W/b ≤ ' + WB_MAX + ').';
+      } else { out.wb = wb; out.W = wb * v.b; }
+    }
+    if(mode === 'analysis' && v.W !== undefined && haveGeom){
+      var wb2 = v.W / v.b;
+      if(!(wb2 >= WB_MIN * (1 - 1e-9) && wb2 <= WB_MAX * (1 + 1e-9))){   // same edge tolerance as design mode (floating-point W/b)
+        errors.W = 'W/b = ' + fmt(wb2, 3) + ' is outside the validated range ' + WB_MIN + '–' + WB_MAX +
+                   '. For b = ' + fmt(v.b) + ' mm use W = ' + fmt(WB_MIN * v.b) + '–' + fmt(WB_MAX * v.b) + ' mm.';
+      } else { out.wb = wb2; out.W = v.W; }
+    }
+    if(out.W !== undefined){
+      out.Z0 = calcZ0(out.W, v.b, v.er);
+      if(!Number.isFinite(out.Z0)){ errors[mode === 'design' ? 'Z0' : 'W'] = 'Impedance could not be evaluated for these values.'; delete out.Z0; }
+      else if(mode === 'design' && Math.abs(out.Z0 - v.Z0) / v.Z0 > 1e-9){
+        errors.Z0 = 'Internal consistency check failed (design/analysis mismatch).'; delete out.Z0;
+      }
+    }
+    if(out.Z0 !== undefined && v.f !== undefined){
+      out.fc = cutoffGHz(out.W, v.b, v.er);
+      if(v.f >= out.fc){
+        errors.f = 'At or above the estimated first higher-order-mode cutoff (≈ ' + fmt(out.fc, 2) + ' GHz) — the single-mode TEM model does not apply.';
+      } else if(v.f > 0.8 * out.fc){
+        warnings.push('f is within 20 % of the estimated higher-order-mode cutoff (≈ ' + fmt(out.fc, 2) + ' GHz); TEM-only operation is marginal.');
+      }
+    }
+    if(v.f !== undefined && v.er !== undefined && v.len !== undefined && !errors.f) out.prop = propagation(v.f, v.er, v.len);
+
+    return {ok: Object.keys(errors).length === 0, simOk: Object.keys(simErrors).length === 0,
+            errors: errors, simErrors: simErrors, warnings: warnings, vals: v, out: out, mode: mode};
+  }
+
+  return {C0: C0, WB_MIN: WB_MIN, WB_MAX: WB_MAX, ER_MIN: ER_MIN, ER_MAX: ER_MAX, B_MIN: B_MIN, B_MAX: B_MAX,
+          F_MAX: F_MAX, L_MAX: L_MAX, LABEL: LABEL,
+          calcZ0: calcZ0, wbFromZ0: wbFromZ0, wbFromZ0Bisect: wbFromZ0Bisect, z0Range: z0Range,
+          propagation: propagation, cutoffGHz: cutoffGHz, parse: parse, solve: solve};
+})();
+/* STRIPLINE_CALC_END */
+/* STRIPLINE_SPARAM_BEGIN */
+/* ═══════════════════════════════════════════════════════════════════════════════
+   PHASE 3 — STRIPLINE S-PARAMETER / TRANSMISSION-LINE MODULE  (pure functions, no DOM)
+   Independent of the Phase 1 `SL` module: Zc, W, b, L, εr are passed in (SI units: m, Ω, S/m, Hz via GHz).
+   Tested by tests/phase3_numeric_tests.js, which extracts this block from the shipped HTML.
+
+   MODEL (all references in docs/physics_notes.md)
+   • Uniform, symmetric, homogeneous stripline = TEM transmission line with a REAL characteristic impedance Zc
+     (low-loss approximation, Zc = Phase-1 value, which assumes t = 0) and complex γ = α + jβ.
+        β  = 2π f √εr / c0                                  (lossless TEM phase constant)
+        αd = β tanδ / 2                                     (low-loss dielectric attenuation; exact value differs by ≈ tan²δ/8 in β only)
+        αc = Howe's stripline conductor-loss formulae (Pozar §3.7 / H. Howe, Stripline Circuit Design, 1974):
+             √εr·Zc < 120 Ω :  αc = 2.7e-3·Rs·εr·Zc·A / (30π (b−t)),
+                                 A = 1 + 2W/(b−t) + (1/π)·((b+t)/(b−t))·ln((2b−t)/t)
+             √εr·Zc > 120 Ω :  αc = 0.16·Rs·B / (Zc·b),
+                                 B = 1 + b/(0.5W+0.7t)·(0.5 + 0.414 t/W + (1/2π)·ln(4πW/t))
+             Rs = √(π f μ0 / σ)  (strip and both ground planes: same metal, ground planes ≫ δ thick).
+        VERIFIED against an independent 2-D finite-volume Laplace solve + Wheeler incremental-inductance rule
+        (bench/fd_stripline.py): with the Phase-1 (t=0) Zc, |error| ≤ 7 % (worst measured 6.6 %) for 0.002 ≤ t/b ≤ 0.02 and
+        ≤ 15 % (worst measured 14.4 %) for 0.02 < t/b ≤ 0.05  (W/b 0.1–10, εr 1–10; test T11).  The two Howe branches step by up to ≈7 % at √εr·Zc = 120 Ω.  Outside t/b ∈ [0.002, 0.05] conductor loss is REFUSED, not extrapolated.
+   • ABCD of a line of length L:  A = D = cosh γL,  B = Zc sinh γL,  C = sinh γL / Zc.
+   • S-parameters, equal real reference Zref (50 Ω), Pozar Table 4.2:
+        Δ = A + B/Zref + C·Zref + D
+        S11 = (A + B/Zref − C·Zref − D)/Δ ,  S12 = 2(AD − BC)/Δ ,  S21 = 2/Δ ,  S22 = (−A + B/Zref − C·Zref + D)/Δ
+   • Terminated line:  Zin = (A·ZL + B)/(C·ZL + D);  ΓL = (ZL − Zc)/(ZL + Zc) (reference Zc, at the load plane);
+        Γin,Zc = ΓL·e^(−2γL) (reference Zc, at the source end);  Γin,50 = (Zin − 50)/(Zin + 50) (reference 50 Ω).
+   • Standing waves (z = 0 source … L load, incident wave amplitude 1 at z = 0):
+        V(z) = e^(−γz) + ΓL·e^(−2γL)·e^(+γz) ,  Zc·I(z) = e^(−γz) − ΓL·e^(−2γL)·e^(+γz)
+   Not modelled: dispersion, surface roughness, conductor-thickness effect on Zc, ground-plane finite thickness,
+   connector/launch discontinuities, radiation (none in a closed stripline), higher-order modes (sweep is blocked instead).
+═══════════════════════════════════════════════════════════════════════════════ */
+const SP=(function(){
+  'use strict';
+  var C0=299792458, MU0=4e-7*Math.PI, ZREF=50, NP_DB=20/Math.LN10;
+  var LIM={TAND_MAX:0.1,TAND_WARN:0.02,TB_MIN:0.002,TB_WARN:0.02,TB_MAX:0.05,SIGMA_MIN:1e6,SIGMA_MAX:1e8,
+           SKIN_ERR:2,SKIN_WARN:5,PTS_MIN:11,PTS_MAX:2001,AL_MAX:12,S11_FLOOR:1e-6,CUTOFF_WARN:0.8,F_MAX_GHZ:100};
+  var S11_FLOOR_DB=20*Math.log10(LIM.S11_FLOOR);   // −120 dB display floor for |S11| (and RL ceiling +120 dB)
+
+  /* ---- complex arithmetic on [re, im] ---- */
+  function cadd(a,b){return[a[0]+b[0],a[1]+b[1]]}
+  function csub(a,b){return[a[0]-b[0],a[1]-b[1]]}
+  function cmul(a,b){return[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]]}
+  function cscale(a,k){return[a[0]*k,a[1]*k]}
+  function cdiv(a,b){                                   /* Smith's algorithm: no overflow/underflow in b·b* */
+    var ar=a[0],ai=a[1],br=b[0],bi=b[1],r,d;
+    if(Math.abs(br)>=Math.abs(bi)){r=bi/br;d=br+bi*r;return[(ar+ai*r)/d,(ai-ar*r)/d]}
+    r=br/bi;d=bi+br*r;return[(ar*r+ai)/d,(ai*r-ar)/d];
+  }
+  function cabs(a){return Math.hypot(a[0],a[1])}
+  function carg(a){return Math.atan2(a[1],a[0])}
+  function cexp(z){var e=Math.exp(z[0]);return[e*Math.cos(z[1]),e*Math.sin(z[1])]}
+  function ccosh(z){return[Math.cosh(z[0])*Math.cos(z[1]),Math.sinh(z[0])*Math.sin(z[1])]}   // cosh(a+jb)
+  function csinh(z){return[Math.sinh(z[0])*Math.cos(z[1]),Math.cosh(z[0])*Math.sin(z[1])]}   // sinh(a+jb)
+
+  /* ---- propagation constant ---- */
+  function beta(fHz,er){return 2*Math.PI*fHz*Math.sqrt(er)/C0}
+  function alphaD(fHz,er,tand){return beta(fHz,er)*tand/2}
+  function rs(fHz,sigma){return Math.sqrt(Math.PI*fHz*MU0/sigma)}
+  function skinDepth(fHz,sigma){return 1/Math.sqrt(Math.PI*fHz*MU0*sigma)}
+  /* g = {er, Z0, W, b, t (all SI), sigma}.  Np/m. Caller must have validated t/b (see validateSettings). */
+  function alphaC(fHz,g){
+    var R=rs(fHz,g.sigma),er=g.er,Z=g.Z0,W=g.W,b=g.b,t=g.t;
+    if(Math.sqrt(er)*Z<120){
+      var A=1+2*W/(b-t)+(1/Math.PI)*((b+t)/(b-t))*Math.log((2*b-t)/t);
+      return 2.7e-3*R*er*Z*A/(30*Math.PI*(b-t));
+    }
+    var B=1+b/(0.5*W+0.7*t)*(0.5+0.414*t/W+(1/(2*Math.PI))*Math.log(4*Math.PI*W/t));
+    return 0.16*R*B/(Z*b);
+  }
+  /* set = {mode:'lossless'|'dielectric'|'full', tand, t, sigma} */
+  function gammaOf(fGHz,line,set){
+    var f=fGHz*1e9,b=beta(f,line.er),ad=0,ac=0;
+    if(set.mode==='dielectric'||set.mode==='full')ad=alphaD(f,line.er,set.tand);
+    if(set.mode==='full')ac=alphaC(f,{er:line.er,Z0:line.Z0,W:line.W,b:line.b,t:set.t,sigma:set.sigma});
+    return{beta:b,alphaD:ad,alphaC:ac,alpha:ad+ac};
+  }
+
+  /* ---- two-port ---- */
+  function abcd(alpha,beta_,Zc,L){
+    var x=[alpha*L,beta_*L],ch=ccosh(x),sh=csinh(x);
+    return{A:ch,B:cscale(sh,Zc),C:cscale(sh,1/Zc),D:ch};
+  }
+  function sparams(M,zref){
+    var A=M.A,B=M.B,C=M.C,D=M.D,Bz=cscale(B,1/zref),Cz=cscale(C,zref);
+    var delta=cadd(cadd(A,Bz),cadd(Cz,D));
+    var det=csub(cmul(A,D),cmul(B,C));
+    return{delta:delta,det:det,
+      S11:cdiv(csub(csub(cadd(A,Bz),Cz),D),delta),
+      S12:cdiv(cscale(det,2),delta),
+      S21:cdiv([2,0],delta),
+      S22:cdiv(cadd(cadd(cscale(A,-1),Bz),csub(D,Cz)),delta)};
+  }
+  /* Everything about the two-port at one frequency; independent of the load */
+  function twoPort(fGHz,line,set){
+    var g=gammaOf(fGHz,line,set),M=abcd(g.alpha,g.beta,line.Z0,line.L),S=sparams(M,ZREF);
+    return{f:fGHz,gam:g,M:M,S:S};
+  }
+  function magDb(m,floor){return 20*Math.log10(Math.max(m,floor))}
+  /* RL = −20log|S11| and IL = −20log|S21| (positive-loss convention). |S11| below the floor is clamped (display limit). */
+  function rlIl(S){
+    var m11=cabs(S.S11),m21=cabs(S.S21);
+    return{m11:m11,m21:m21,rl:-magDb(m11,LIM.S11_FLOOR),rlAtLimit:m11<=LIM.S11_FLOOR,il:-20*Math.log10(m21),
+           s11dB:magDb(m11,LIM.S11_FLOOR),s21dB:20*Math.log10(m21),phase21:carg(S.S21)*180/Math.PI};
+  }
+
+  /* ---- terminated line ---- */
+  function zin(M,ZL){
+    var num=cadd(cmul(M.A,ZL),M.B),den=cadd(cmul(M.C,ZL),M.D);
+    if(den[0]===0&&den[1]===0)return[Infinity,0];
+    return cdiv(num,den);
+  }
+  function gammaZ(Z,zref){
+    if(!Number.isFinite(Z[0])||!Number.isFinite(Z[1]))return[1,0];
+    return cdiv(csub(Z,[zref,0]),cadd(Z,[zref,0]));
+  }
+  function vswr(g){var m=cabs(g);return m>=1?Infinity:(1+m)/(1-m)}
+  function terminated(tp,line,ZL){
+    var zi=zin(tp.M,ZL),gL=gammaZ(ZL,line.Z0),
+        gInZc=cmul(gL,cexp([-2*tp.gam.alpha*line.L,-2*tp.gam.beta*line.L]));   // ΓL e^(−2γL), reference Zc
+    return{ZL:ZL,zin:zi,gL:gL,gInZc:gInZc,gInZcFromZin:gammaZ(zi,line.Z0),gIn50:gammaZ(zi,ZREF),
+           vswrLoad:vswr(gL),vswrIn50:vswr(gammaZ(zi,ZREF))};
+  }
+
+  /* ---- standing waves (reference Zc; lossy-line propagation of the reflection) ---- */
+  function standingWave(fGHz,line,set,ZL,N){
+    var g=gammaOf(fGHz,line,set),a=g.alpha,b=g.beta,L=line.L,gL=gammaZ(ZL,line.Z0),
+        r=cmul(gL,cexp([-2*a*L,-2*b*L])),z=new Array(N),V=new Array(N),I=new Array(N);
+    var vmax=-Infinity,vmin=Infinity,zmax=0,zmin=0;
+    for(var i=0;i<N;i++){
+      var zz=N>1?L*i/(N-1):0,fw=cexp([-a*zz,-b*zz]),bw=cmul(r,cexp([a*zz,b*zz]));
+      z[i]=zz;V[i]=cabs(cadd(fw,bw));I[i]=cabs(csub(fw,bw));
+      if(V[i]>vmax){vmax=V[i];zmax=zz}if(V[i]<vmin){vmin=V[i];zmin=zz}
+    }
+    return{z:z,V:V,I:I,vmax:vmax,vmin:vmin,zmax:zmax,zmin:zmin,gL:gL,gInZc:r,alpha:a,beta:b};
+  }
+
+  /* per-unit-length telegrapher parameters implied by Zc, β, α (low-loss relations) — informational only */
+  function perUnitLength(fGHz,line,set){
+    var g=gammaOf(fGHz,line,set),Zc=line.Z0,s=Math.sqrt(line.er);
+    return{Lp:Zc*s/C0,Cp:s/(Zc*C0),Rp:2*g.alphaC*Zc,Gp:2*g.alphaD/Zc,gam:g};
+  }
+
+  /* ---- sweep ---- */
+  function sweep(line,set,ZL,startGHz,stopGHz,n){
+    var out=new Array(n);
+    for(var i=0;i<n;i++){
+      var f=n>1?startGHz+(stopGHz-startGHz)*i/(n-1):startGHz,tp=twoPort(f,line,set);
+      out[i]={f:f,tp:tp,rli:rlIl(tp.S),term:terminated(tp,line,ZL)};
+    }
+    return out;
+  }
+
+  /* ---- validation ---- */
+  function num(v,bad){
+    if(bad)return{err:'Not a valid number.'};
+    if(v===null||v===undefined)return{err:'Required — enter a value.'};
+    var n;
+    if(typeof v==='number')n=v;else{var t=String(v).trim();if(t==='')return{err:'Required — enter a value.'};n=Number(t)}
+    if(Number.isNaN(n))return{err:'Not a valid number.'};
+    if(!Number.isFinite(n))return{err:'Must be a finite number.'};
+    return{v:n};
+  }
+  /* inp: {start, stop, points, bad:{start,stop,points}} (raw strings or numbers; GHz). ctx: {fcGHz} Phase-1 estimated cutoff.
+     The WHOLE sweep is checked; nothing is clipped or defaulted. */
+  function validateSweep(inp,ctx){
+    var bad=inp.bad||{},e={},w=[],v={},p;
+    p=num(inp.start,bad.start);if(p.err)e.start=p.err;else v.start=p.v;
+    p=num(inp.stop,bad.stop);if(p.err)e.stop=p.err;else v.stop=p.v;
+    p=num(inp.points,bad.points);if(p.err)e.points=p.err;else v.points=p.v;
+    if(v.start!==undefined&&!(v.start>0))e.start='Start must be greater than 0 GHz.';
+    if(v.stop!==undefined&&!e.stop){
+      if(v.start!==undefined&&!e.start&&!(v.stop>v.start))e.stop='Stop must be greater than Start.';
+      else if(v.stop>LIM.F_MAX_GHZ)e.stop='Stop must not exceed '+LIM.F_MAX_GHZ+' GHz.';
+    }
+    if(v.points!==undefined&&!e.points){
+      if(!Number.isInteger(v.points))e.points='Number of points must be a whole number.';
+      else if(v.points<LIM.PTS_MIN||v.points>LIM.PTS_MAX)e.points='Use between '+LIM.PTS_MIN+' and '+LIM.PTS_MAX+' points.';
+    }
+    if(!e.stop&&v.stop!==undefined){
+      var fc=ctx&&ctx.fcGHz;
+      if(!(fc>0))e.stop='The design inputs are invalid, so the supported frequency range is unknown.';
+      else if(v.stop>=fc)e.stop='Stop frequency ≥ estimated first higher-order-mode cutoff (≈ '+fc.toFixed(2)+' GHz). The single-mode TEM model does not apply there — lower Stop (or reduce W and b). The sweep is not truncated.';
+      else if(v.stop>LIM.CUTOFF_WARN*fc)w.push('Stop is within 20 % of the estimated cutoff (≈ '+fc.toFixed(2)+' GHz, an approximation, not an exact mode boundary); TEM-only operation is marginal near the top of the sweep.');
+    }
+    return{ok:Object.keys(e).length===0,errors:e,warnings:w,vals:v};
+  }
+  /* set: {mode, tand, t, sigma} (t in m).  geom: {b (m)}.  fMinGHz: lowest sweep/design frequency (largest skin depth). */
+  function validateSettings(set,geom,fMinGHz){
+    var e={},w=[],p;
+    if(['lossless','dielectric','full'].indexOf(set.mode)<0){e.mode='Unknown loss mode.';return{ok:false,errors:e,warnings:w}}
+    if(set.mode!=='lossless'){
+      p=num(set.tand,set.badTand);
+      if(p.err)e.tand=p.err;
+      else if(p.v<0||p.v>LIM.TAND_MAX)e.tand='tan δ must be between 0 and '+LIM.TAND_MAX+' (the low-loss approximation α = β·tanδ/2 is not valid for lossier dielectrics).';
+      else if(p.v>LIM.TAND_WARN)w.push('tan δ > '+LIM.TAND_WARN+': the low-loss approximation is losing accuracy (still within ≈0.1 % in β up to tan δ = 0.1).');
+    }
+    if(set.mode==='full'){
+      var pt=num(set.t,set.badT),ps=num(set.sigma,set.badSigma);
+      if(pt.err)e.t=pt.err;else if(!(pt.v>0))e.t='Conductor thickness must be greater than 0.';
+      if(ps.err)e.sigma=ps.err;else if(ps.v<LIM.SIGMA_MIN||ps.v>LIM.SIGMA_MAX)e.sigma='Conductivity must be between '+LIM.SIGMA_MIN.toExponential(0)+' and '+LIM.SIGMA_MAX.toExponential(0)+' S/m.';
+      if(!e.t&&geom&&geom.b>0){
+        var tb=pt.v/geom.b;
+        if(tb<LIM.TB_MIN||tb>LIM.TB_MAX)e.t='t/b = '+tb.toPrecision(3)+' is outside the verified conductor-loss range '+LIM.TB_MIN+' ≤ t/b ≤ '+LIM.TB_MAX+' (for b = '+(geom.b*1e3).toPrecision(3)+' mm use t = '+(LIM.TB_MIN*geom.b*1e6).toPrecision(3)+'–'+(LIM.TB_MAX*geom.b*1e6).toPrecision(3)+' µm). Conductor loss is not extrapolated; choose “Dielectric only”.';
+        else if(tb>LIM.TB_WARN)w.push('t/b > '+LIM.TB_WARN+': conductor loss is estimated with the thin-strip Zc; expect up to ≈15 % uncertainty in αc (verified benchmark).');
+      }
+      if(!e.t&&!e.sigma&&fMinGHz>0){
+        var d=skinDepth(fMinGHz*1e9,ps.v);
+        if(pt.v<LIM.SKIN_ERR*d)e.t='Conductor thickness ('+(pt.v*1e6).toPrecision(3)+' µm) is below 2 skin depths (δ = '+(d*1e6).toPrecision(3)+' µm at '+fMinGHz+' GHz); the surface-resistance model does not apply. Raise the start frequency or the thickness.';
+        else if(pt.v<LIM.SKIN_WARN*d)w.push('Conductor thickness is below 5 skin depths at the start frequency (δ = '+(d*1e6).toPrecision(3)+' µm); αc is less accurate at the low end of the sweep.');
+      }
+    }
+    return{ok:Object.keys(e).length===0,errors:e,warnings:w};
+  }
+  /* Total one-way attenuation αL must stay ≤ AL_MAX Np (≈104 dB): beyond that the AD−BC reciprocity evaluation loses precision and S21 is meaningless. */
+  function checkAttenuation(line,set,fMaxGHz){
+    var g=gammaOf(fMaxGHz,line,set),aL=g.alpha*line.L;
+    return(Number.isFinite(aL)&&aL<=LIM.AL_MAX)?'':'Total line attenuation at '+fMaxGHz+' GHz is '+(aL*NP_DB).toPrecision(3)+' dB (> '+(LIM.AL_MAX*NP_DB).toFixed(0)+' dB). Reduce length, loss tangent or the stop frequency.';
+  }
+  function stability(S){   /* Rollett K and |Δ_S| for the 2-port */
+    var d=csub(cmul(S.S11,S.S22),cmul(S.S12,S.S21)),dm=cabs(d),
+        K=(1-cabs(S.S11)**2-cabs(S.S22)**2+dm*dm)/(2*cabs(cmul(S.S12,S.S21)));
+    return{K:K,detS:dm};
+  }
+
+  return{C0:C0,ZREF:ZREF,NP_DB:NP_DB,LIM:LIM,S11_FLOOR_DB:S11_FLOOR_DB,
+    cadd:cadd,csub:csub,cmul:cmul,cscale:cscale,cdiv:cdiv,cabs:cabs,carg:carg,cexp:cexp,ccosh:ccosh,csinh:csinh,
+    beta:beta,alphaD:alphaD,alphaC:alphaC,rs:rs,skinDepth:skinDepth,gammaOf:gammaOf,
+    abcd:abcd,sparams:sparams,twoPort:twoPort,rlIl:rlIl,zin:zin,gammaZ:gammaZ,vswr:vswr,terminated:terminated,
+    standingWave:standingWave,perUnitLength:perUnitLength,sweep:sweep,
+    validateSweep:validateSweep,validateSettings:validateSettings,checkAttenuation:checkAttenuation,stability:stability};
+})();
+/* STRIPLINE_SPARAM_END */
+/* STRIPLINE_FIELD_BEGIN */
+/* ═══════════════════════════════════════════════════════════════════════════════
+   PHASE 4 — TEM FIELD-PHASOR MODULE (pure functions, no DOM).  Depends ONLY on SP (Phase 3).
+   It adds what SP.standingWave() does not expose: the COMPLEX phasors and the signed instantaneous values.
+   Same expressions, same normalisation and same γ / ΓL as SP.standingWave (z = 0 source … z = L load):
+        V(z)    = e^(−γz) + ΓL·e^(−2γL)·e^(+γz)           incident wave has amplitude 1 at z = 0
+        Zc·I(z) = e^(−γz) − ΓL·e^(−2γL)·e^(+γz)
+        γ = α + jβ from SP.gammaOf (loss mode, αc, αd inherited);  ΓL = SP.gammaZ(ZL, Zc)  (reference Zc)
+   Phasor convention e^(jωt):  v(z,φ) = Re{V(z)e^(jφ)} = Vr·cosφ − Vi·sinφ,  φ = ωt  (an RF phase, not real time).
+   With e^(−γz) the forward term is cos(φ − βz − …): a crest moves toward +z (the load) as φ grows.
+   Only TEM transmission-line relations are used.  The transverse field PATTERN is drawn by the UI as a normalised
+   illustration whose signed scale is v/FULL_SCALE (E) or Zc·i/FULL_SCALE (H); no V/m or A/m magnitudes exist here.
+   Orientation (right-hand rule): +z points out of the page toward a viewer at the load end; i > 0 ⇒ H circulates
+   counter-clockwise around the strip; v > 0 ⇒ E points from the strip to both ground planes; v·i > 0 ⇒ power flows to +z.
+═══════════════════════════════════════════════════════════════════════════════ */
+const FP=(function(){
+  'use strict';
+  var FULL_SCALE=2;      // largest possible |V| or |Zc·I| (open/short, lossless) for incident amplitude 1
+  var ZERO_REL=5e-3;     // RENDERING threshold only: |value|/FULL_SCALE below this is not DRAWN (eZero/hZero = "hidden"); the signed value is still returned exactly
+  var ROUNDOFF_ABS=1e-12;// NUMERICAL tolerance: |v| or |Zc·i| ≤ this is classed as round-off-level zero (cancellation floor of e^(±γz) sums, ≈ 1e3·eps)
+  var DEG=Math.PI/180;
+
+  function context(fGHz,line,set,ZL){
+    var g=SP.gammaOf(fGHz,line,set),gL=SP.gammaZ(ZL,line.Z0);
+    return{f:fGHz,line:line,set:set,ZL:ZL,alpha:g.alpha,beta:g.beta,alphaC:g.alphaC,alphaD:g.alphaD,gL:gL,
+           r:SP.cmul(gL,SP.cexp([-2*g.alpha*line.L,-2*g.beta*line.L])),L:line.L,Zc:line.Z0,
+           lam:SP.C0/(fGHz*1e9*Math.sqrt(line.er))};
+  }
+  /* complex phasors at position z (m): forward, backward, V, Zc·I */
+  function phasors(ctx,z){
+    var fw=SP.cexp([-ctx.alpha*z,-ctx.beta*z]),bw=SP.cmul(ctx.r,SP.cexp([ctx.alpha*z,ctx.beta*z]));
+    return{fw:fw,bw:bw,V:SP.cadd(fw,bw),Zi:SP.csub(fw,bw)};
+  }
+  function instant(P,phiDeg){var p=phiDeg*DEG;return P[0]*Math.cos(p)-P[1]*Math.sin(p)}
+  /* classification of a signed normalised quantity — three separate notions, never mixed:
+       'zero'      exactly 0
+       'roundoff'  0 < |x| ≤ ROUNDOFF_ABS      (numerically zero: cancellation noise)
+       'below'     ROUNDOFF_ABS < |x| and |x|/FULL_SCALE < ZERO_REL   (a real nonzero value that is merely too small to draw)
+       'visible'   drawn */
+  function level(x){var a=Math.abs(x);return a===0?'zero':a<=ROUNDOFF_ABS?'roundoff':a/FULL_SCALE<ZERO_REL?'below':'visible'}
+  function sgn(x){var l=level(x);return(l==='zero'||l==='roundoff')?0:(x>0?1:-1)}   // sign of the UNDERLYING value (only round-off is neutral)
+  /* everything the cross-section drawing needs at one (z, φ) — null when z is outside the line or inputs are not finite */
+  function fieldAt(ctx,z,phiDeg){
+    if(!Number.isFinite(z)||!Number.isFinite(phiDeg)||z<-1e-12||z>ctx.L*(1+1e-12))return null;
+    var zz=Math.min(Math.max(z,0),ctx.L),ph=phasors(ctx,zz),v=instant(ph.V,phiDeg),zi=instant(ph.Zi,phiDeg),sv=sgn(v),si=sgn(zi),eL=level(v),hL=level(zi),pr=v*zi,pL=(eL==='zero'||hL==='zero')?'zero':(eL==='roundoff'||hL==='roundoff')?'roundoff':'significant',ps=pL==='significant'?sv*si:0;   /* power sign = sign of the UNDERLYING v·Zc·i; neutral only if a factor is exactly 0 or at round-off level (never because a field is merely not drawn) */
+    return{z:zz,ph:ph,V:ph.V,Zi:ph.Zi,magV:SP.cabs(ph.V),magI:SP.cabs(ph.Zi),argV:SP.carg(ph.V)/DEG,argI:SP.carg(ph.Zi)/DEG,
+           v:v,zi:zi,eRel:v/FULL_SCALE,hRel:zi/FULL_SCALE,eLevel:eL,hLevel:hL,eZero:eL!=='visible',hZero:hL!=='visible',   // eZero/hZero = "not drawn" (render flag only)
+           product:pr,powerLevel:pL,
+           eDir:sv>0?'out':sv<0?'in':'none',            // out = from strip toward the ground planes
+           hDir:si>0?'ccw':si<0?'cw':'none',            // right-hand rule about +z (out of page)
+           power:ps>0?'load':ps<0?'source':'none'};      // sign of the UNDERLYING v·Zc·i (none only when the product is numerically zero)
+  }
+  /* sampled phasors along the line (for the compact longitudinal plot); N points, z = 0 … L */
+  function profile(ctx,N){
+    var z=new Array(N),Vr=new Float64Array(N),Vi=new Float64Array(N),Ir=new Float64Array(N),Ii=new Float64Array(N),mV=new Float64Array(N),mI=new Float64Array(N);
+    for(var i=0;i<N;i++){var zz=N>1?ctx.L*i/(N-1):0,p=phasors(ctx,zz);z[i]=zz;Vr[i]=p.V[0];Vi[i]=p.V[1];Ir[i]=p.Zi[0];Ii[i]=p.Zi[1];mV[i]=Math.hypot(p.V[0],p.V[1]);mI[i]=Math.hypot(p.Zi[0],p.Zi[1])}
+    return{z:z,Vr:Vr,Vi:Vi,Ir:Ir,Ii:Ii,mV:mV,mI:mI,N:N};
+  }
+  function instantProfile(pr,phiDeg){
+    var c=Math.cos(phiDeg*DEG),s=Math.sin(phiDeg*DEG),v=new Float64Array(pr.N),zi=new Float64Array(pr.N);
+    for(var i=0;i<pr.N;i++){v[i]=pr.Vr[i]*c-pr.Vi[i]*s;zi[i]=pr.Ir[i]*c-pr.Ii[i]*s}
+    return{v:v,zi:zi};
+  }
+  /* validity of the simulation state the field view may use (mirrors what buildSim guarantees) */
+  function checkState(sim){
+    var fin=Number.isFinite;
+    if(!sim||typeof sim!=='object')return{ok:false,error:'No validated simulation state — run the simulation first.'};
+    var l=sim.line,s=sim.set;
+    if(!l||!(fin(l.L)&&l.L>0)||!(fin(l.Z0)&&l.Z0>0)||!(fin(l.er)&&l.er>=1)||!(fin(l.W)&&l.W>0)||!(fin(l.b)&&l.b>0))return{ok:false,error:'Line geometry is missing or invalid.'};
+    if(!s||['lossless','dielectric','full'].indexOf(s.mode)<0)return{ok:false,error:'Loss model is missing or invalid.'};
+    if(!Array.isArray(sim.ZL)||sim.ZL.length!==2||!sim.ZL.every(fin)||sim.ZL[0]<0)return{ok:false,error:'Termination is missing or invalid.'};
+    if(!(Number.isInteger(sim.n)&&sim.n>=2)||!(fin(sim.start)&&sim.start>0)||!(fin(sim.stop)&&sim.stop>sim.start))return{ok:false,error:'Frequency sweep is missing or invalid.'};
+    if(!Number.isInteger(sim.swIdx)||sim.swIdx<0||sim.swIdx>=sim.n)return{ok:false,error:'Selected frequency is outside the validated sweep.'};
+    return{ok:true,error:''};
+  }
+  return{FULL_SCALE:FULL_SCALE,ZERO_REL:ZERO_REL,ROUNDOFF_ABS:ROUNDOFF_ABS,level:level,sgn:sgn,context:context,phasors:phasors,instant:instant,fieldAt:fieldAt,profile:profile,instantProfile:instantProfile,checkState:checkState};
+})();
+/* STRIPLINE_FIELD_END */
+const fmt=(v,d=2)=>Number.isFinite(v)?v.toFixed(d):'—';
+const FIELD={freq:'f',targetZ:'Z0',width:'W',er:'er',b:'b',len:'len',loadR:'ZLr',loadX:'ZLi'};let last=null;
+const modeName=()=>mode==='synth'?'design':'analysis';
+function compute(){
+  const raw={},bad={};
+  for(const id in FIELD){const el=$(id);raw[FIELD[id]]=el.value;bad[FIELD[id]]=!!(el.validity&&el.validity.badInput)}
+  const res=SL.solve(raw,modeName(),bad,['ZLr','ZLi']);last=res;
+  for(const id in FIELD){const m=res.errors[FIELD[id]]||res.simErrors[FIELD[id]]||'',el=$(id);$('e-'+id).textContent=m;el.closest('.input-wrap').classList.toggle('bad',!!m);el.setAttribute('aria-invalid',m?'true':'false')}
+  const nC=Object.keys(res.errors).length,nS=Object.keys(res.simErrors).length;
+  $('error').textContent=nC?'Cannot calculate \u2014 fix the highlighted input'+(nC>1?'s':'')+'.':(nS?'Termination values are invalid \u2014 the simulation is disabled until they are fixed.':'');
+  const wn=$('warn');wn.textContent=res.warnings.join(' ');wn.style.display=res.warnings.length?'block':'none';
+  const o=res.out,v=res.vals,pr=o.prop,syn=mode==='synth';
+  $('modeHelp').textContent=syn?'Enter the target Z\u2080; the required strip width W is calculated.':'Enter the strip width W; the resulting Z\u2080 is calculated.';
+  $('m-z').textContent=fmt(o.Z0,2);
+  $('m-z-note').textContent=o.Z0===undefined?'Fix the highlighted inputs':(syn?'Achieved for target '+fmt(v.Z0,2)+' \u03a9':'Calculated from entered width');
+  $('m-wname').textContent=syn?'Required strip width':'Strip width (input)';
+  $('m-wnote').textContent=syn?'Solved for the target Z\u2080':'Entered conductor width (W)';
+  $('m-w').textContent=fmt(o.W,3);
+  $('m-lam').textContent=fmt(pr&&pr.lamg_mm,2);
+  $('m-theta').textContent=fmt(pr&&pr.theta_deg,2);
+  $('m-theta-note').textContent=pr?'L = '+fmt(pr.L_over_lamg,3)+' \u03bbg':'For selected physical length';
+  $('m-q').textContent=fmt(pr&&pr.quarter_mm,2);
+  $('m-h').textContent=fmt(pr&&pr.half_mm,2);
+  if(pr){const e=pr.vp.toExponential(4).split('e');$('m-vp').textContent=e[0];$('m-vp-s').innerHTML='\u00d710<sup>'+parseInt(e[1],10)+'</sup> m/s'}else{$('m-vp').textContent='\u2014';$('m-vp-s').textContent='m/s'}
+  $('m-td').textContent=fmt(pr&&pr.td_ps,2);
+  P=res.ok?{f:v.f,b:v.b,er:v.er,L:v.len,W:o.W,Z0:o.Z0,lg:pr.lamg_mm,theta:pr.theta_deg,loadR:v.ZLr,loadX:v.ZLi}:null;
+  renderGeo();
+  if(ran)refreshSim();
+  return res.ok&&res.simOk;
+}
+/* ═══════════════════════════════════════════════════════════════
+   PHASE 2 — Stripline geometry visualization.
+   Reads ONLY P (the validated Phase 1 output: W, b, er, L). No impedance or
+   propagation maths lives here. Drawing units = CSS px (viewBox width = container width).
+═══════════════════════════════════════════════════════════════ */
+let efield=false,geoCW=0;
+const gn=x=>String(+x.toFixed(3));
+const GC={cond:'#c89243',condEdge:'#a87630',gnd:'#7c91a7',gndInk:'#10283f',diel:'#e8f5f8',dielEdge:'#c7e3eb',dim:'#40789b',dimTxt:'#2f6a8c',ef:'#1475aa',ink:'#5a7189',warn:'#9b6d17',port:'#1766b1',sig:'#8a5f1e',er:'#2b7284'};
+/* right margin is sized from the label text so any W / b value fits (string length only; no maths on dimensions) */
+const geoLayout=cw=>{const narrow=cw<520,vals=[gn(P.W),gn(P.b)];
+  const need=narrow?20+9+Math.max(...vals.map(v=>(v+' mm').length*7.2))+6:26+9+Math.max(...vals.map(v=>('W = '+v+' mm').length*7.2))+6;
+  return{narrow,mL:narrow?12:14,mR:Math.max(narrow?88:124,Math.ceil(need))}};
+/* Scaling strategy: strip width and b share ONE scale (W/b preserved). b is drawn at a nominal height;
+   if the strip would not fit, b is shrunk (down to a floor) so proportions stay true; only if it still
+   does not fit is the strip clipped, and the drawing then says so. Conductor thickness is always schematic. */
+function geoScale(cw,W,b,Ly){
+  const pw=cw-Ly.mL-Ly.mR,nominal=Ly.narrow?110:130,floor=84,maxStrip=pw*0.82,ratio=W/b;
+  let bpx=nominal;if(ratio*bpx>maxStrip)bpx=Math.max(floor,maxStrip/ratio);
+  let sp=ratio*bpx,clipped=false;if(sp>maxStrip){sp=maxStrip;clipped=true}
+  return{pw,bpx,sp,clipped,ratio};
+}
+const gT=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||12}"${o.a?` text-anchor="${o.a}"`:''} fill="${o.c||GC.ink}"${o.w?` font-weight="${o.w}"`:''}${o.halo?' class="halo"':''}${o.d?` data-g="${o.d}"`:''}>${t}</text>`;
+const gHead=(x,y,dir)=>`M${x-dir*7} ${y-3.5}L${x} ${y}L${x-dir*7} ${y+3.5}`;
+const gVHead=(x,y,dir)=>`M${x-3.5} ${y-dir*7}L${x} ${y}L${x+3.5} ${y-dir*7}`;
+const gDimH=(x1,x2,y,out,d)=>`<path data-g="${d}" d="${out?`M${x1-18} ${y}H${x1}${gHead(x1,y,1)}M${x2} ${y}H${x2+18}${gHead(x2,y,-1)}`:`M${x1} ${y}H${x2}${gHead(x1,y,-1)}${gHead(x2,y,1)}`}" stroke="${GC.dim}" stroke-width="1.5" fill="none" stroke-linejoin="round"/>`;
+const gDimV=(x,y1,y2,out,d)=>`<path data-g="${d}" d="${out?`M${x} ${y1-18}V${y1}${gVHead(x,y1,1)}M${x} ${y2}V${y2+18}${gVHead(x,y2,-1)}`:`M${x} ${y1}V${y2}${gVHead(x,y1,-1)}${gVHead(x,y2,1)}`}" stroke="${GC.dim}" stroke-width="1.5" fill="none" stroke-linejoin="round"/>`;
+function gSideLabel(narrow,x,yc,name,val,d){ // label in the right margin; two lines on narrow screens
+  const o={w:700,c:GC.dimTxt,d};
+  return narrow?`<text x="${x}" y="${yc-2}" font-size="12" font-weight="700" fill="${GC.dimTxt}" data-g="${d}"><tspan x="${x}">${name} =</tspan><tspan x="${x}" dy="14">${val} mm</tspan></text>`
+               :gT(x,yc+4,`${name} = ${val} mm`,o);
+}
+/* word-wrap note lines to the drawing width (11 px text) so nothing runs outside the SVG */
+function gWrap(t,cw,bold){const per=Math.max(16,Math.floor((cw-20)/(bold?6.6:5.9))),L=[];let c='';for(const x of t.split(' ')){if((c+' '+x).trim().length>per&&c){L.push(c);c=x}else c=(c+' '+x).trim()}if(c)L.push(c);return L}
+function gNotes(items,cw,y){let s='';for(const it of items)for(const line of gWrap(it.t,cw,it.w>400)){s+=gT(cw/2,y,line,{a:'middle',s:11,c:it.c,w:it.w,d:it.d});y+=15}return{s,y}}
+function gSvg(cw,ch,title,desc,body){
+  return `<svg class="g2${efield&&title.startsWith('Stripline cross')?' ef':''}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${cw} ${ch}" role="img" aria-labelledby="g-t g-d" data-view="${title.startsWith('Stripline cross')?'cross':'top'}"><title id="g-t">${title}</title><desc id="g-d">${desc}</desc>`
+   +`<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7 L7 0" stroke="#b5dce6" stroke-width=".65" opacity=".7"/></pattern>`
+   +`<marker id="efArr" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="${GC.ef}"/></marker></defs>${body}</svg>`;
+}
+/* Illustrative E-field: centre strip at +V, planes at 0 V. Straight lines under the strip, curved
+   (fringing) lines leaving beyond its edges. Symmetric about the strip. Not a field solution. */
+function gEfield(g){
+  const top=g.yc-g.tH/2,bot=g.yc+g.tH/2,a=`fill="none" stroke="${GC.ef}" stroke-width="1.5" marker-end="url(#efArr)"`;
+  const n=Math.max(1,Math.min(9,Math.floor(g.sp/18)+1)),half=Math.max(0,g.sp/2-4);let s='';
+  for(let i=0;i<n;i++){const x=(n===1?g.cx:g.cx-half+2*half*i/(n-1)).toFixed(2);
+    s+=`<path class="ef-a" data-dir="up" d="M${x} ${top}L${x} ${g.yI1}" ${a}/><path class="ef-a" data-dir="down" d="M${x} ${bot}L${x} ${g.yI2}" ${a}/>`;}
+  for(const sg of[-1,1])for(const k of[1,2]){
+    const ex=(sg>0?g.xr:g.xl),d=k*0.17*g.bpx,xe=ex+sg*d;
+    if(xe<g.x0+8||xe>g.x1-8)continue;
+    const cxp=(ex+sg*d*1.15).toFixed(2),yu=(g.yc-(g.yc-g.yI1)*0.55).toFixed(2),yd=(g.yc+(g.yI2-g.yc)*0.55).toFixed(2);
+    s+=`<path class="ef-a" data-dir="up" data-fringe="1" d="M${ex.toFixed(2)} ${top}Q${cxp} ${yu} ${xe.toFixed(2)} ${g.yI1}" ${a} opacity=".8"/>`
+      +`<path class="ef-a" data-dir="down" data-fringe="1" d="M${ex.toFixed(2)} ${bot}Q${cxp} ${yd} ${xe.toFixed(2)} ${g.yI2}" ${a} opacity=".8"/>`;
+  }
+  return `<g data-g="efield">${s}</g>`;
+}
+function geoCross(cw){
+  const Ly=geoLayout(cw),S=geoScale(cw,P.W,P.b,Ly),{narrow,mL,mR}=Ly;
+  const x0=mL,x1=cw-mR,cx=(x0+x1)/2,bpx=S.bpx,pt=16,yPT=6,yI1=yPT+pt,yI2=yI1+bpx,yc=yI1+bpx/2,tH=6,sp=S.sp,xl=cx-sp/2,xr=cx+sp/2;
+  const xb=x1+(narrow?20:26),yW=yI2+pt+24,W=gn(P.W),b=gn(P.b);
+  let s=`<rect data-g="dielectric" x="${x0}" y="${yI1}" width="${x1-x0}" height="${bpx}" fill="${GC.diel}"/><rect x="${x0}" y="${yI1}" width="${x1-x0}" height="${bpx}" fill="url(#hatch)"/>`;
+  s+=`<path d="M${xl} ${yc+tH/2}V${yI2}M${xr} ${yc+tH/2}V${yI2}" stroke="${GC.dim}" stroke-width="1" stroke-dasharray="3 3" opacity=".55"/>`;
+  if(efield)s+=gEfield({cx,xl,xr,sp,yc,tH,yI1,yI2,bpx,x0,x1});
+  s+=`<rect data-g="plane-top" x="${x0-8}" y="${yPT}" width="${x1-x0+16}" height="${pt}" rx="3" fill="${GC.gnd}"/><rect data-g="plane-bottom" x="${x0-8}" y="${yI2}" width="${x1-x0+16}" height="${pt}" rx="3" fill="${GC.gnd}"/>`;
+  s+=gT(x0+2,yPT+pt/2+4,'TOP GROUND PLANE',{s:11,w:700,c:GC.gndInk,d:'plane-label'})+gT(x0+2,yI2+pt/2+4,'BOTTOM GROUND PLANE',{s:11,w:700,c:GC.gndInk,d:'plane-label'});
+  s+=`<rect data-g="strip" x="${xl}" y="${yc-tH/2}" width="${sp}" height="${tH}" rx="2" fill="${GC.cond}" stroke="${GC.condEdge}"/>`;
+  if(S.clipped)s+=`<polygon data-g="break" points="${cx-3},${yc-7} ${cx+7},${yc-7} ${cx+3},${yc+7} ${cx-7},${yc+7}" fill="${GC.diel}"/><path d="M${cx-3} ${yc-7}L${cx-7} ${yc+7}M${cx+7} ${yc-7}L${cx+3} ${yc+7}" stroke="${GC.condEdge}" stroke-width="1.2"/>`;
+  s+=gT(cx,yc-11,efield?'Signal conductor (+V)':'Signal conductor (copper)',{a:'middle',w:700,c:GC.sig,halo:1,d:'label-signal'});
+  s+=gT(x0+8,yI1+15,'Dielectric · εr = '+gn(P.er),{w:600,c:GC.er,halo:1,d:'label-er'});
+  // W: dimension below the lower plane, tied to the strip edges
+  s+=`<path d="M${xl} ${yI2+pt+3}V${yW+5}M${xr} ${yI2+pt+3}V${yW+5}" stroke="${GC.dim}" stroke-width="1" opacity=".7"/>`+gDimH(xl,xr,yW,sp<36,'dim-W')+gT(cx,yW+19,`W = ${W} mm`,{a:'middle',w:700,c:GC.dimTxt,d:'label-W'});
+  // b: dimension in the right margin between the inner faces of the planes
+  s+=`<path d="M${x1+10} ${yI1}H${xb+5}M${x1+10} ${yI2}H${xb+5}" stroke="${GC.dim}" stroke-width="1" opacity=".7"/>`+gDimV(xb,yI1,yI2,false,'dim-b')+gSideLabel(narrow,xb+9,yc,'b',b,'label-b');
+  const n1=S.clipped?`Strip clipped to fit — NOT to scale (true W/b = ${gn(S.ratio)})`:`To scale: W/b = ${gn(S.ratio)} · conductor thickness exaggerated`;
+  const nn=gNotes([{t:n1,c:S.clipped?GC.warn:GC.ink,w:S.clipped?700:400,d:'note-scale'}].concat(efield?[{t:'Illustrative E-field — not full-wave simulation',c:GC.ef,w:700,d:'ef-label'}]:[]),cw,yW+44);
+  s+=nn.s;const ch=nn.y-3;
+  const desc=`Cross-section of a symmetric stripline. Two parallel ground planes are separated by b = ${b} mm with a uniform dielectric of relative permittivity εr = ${gn(P.er)} between them. A signal strip of width W = ${W} mm is centered midway between the planes. ${S.clipped?'The strip is drawn clipped and is not to scale.':'The strip width is drawn to scale relative to b.'}${efield?' Illustrative electric field lines run from the strip to both ground planes.':''}`;
+  return gSvg(cw,ch,'Stripline cross-section',desc,s);
+}
+function geoTop(cw){
+  const Ly=geoLayout(cw),S=geoScale(cw,P.W,P.b,Ly),{narrow,mL,mR}=Ly;
+  const x0=mL,x1=cw-mR,cx=(x0+x1)/2,spT=Math.min(S.sp,120),clip=S.clipped||S.sp>120.01;
+  const yT=26,hd=Math.max(112,spT+68),yB=yT+hd,yc=yT+hd/2,xs0=x0+18,xs1=x1-18,xb=x1+(narrow?20:26),yL=yB+26,W=gn(P.W),L=gn(P.L);
+  let s=`<rect data-g="dielectric-top" x="${x0}" y="${yT}" width="${x1-x0}" height="${hd}" rx="5" fill="${GC.diel}" stroke="${GC.dielEdge}"/><rect x="${x0}" y="${yT}" width="${x1-x0}" height="${hd}" rx="5" fill="url(#hatch)"/>`;
+  s+=`<rect data-g="strip-top" x="${xs0}" y="${yc-spT/2}" width="${xs1-xs0}" height="${spT}" rx="2" fill="${GC.cond}" stroke="${GC.condEdge}"/>`;
+  s+=`<polygon points="${cx-3},${yc-spT/2-3} ${cx+7},${yc-spT/2-3} ${cx+3},${yc+spT/2+3} ${cx-7},${yc+spT/2+3}" fill="${GC.diel}"/><path d="M${cx-3} ${yc-spT/2-3}L${cx-7} ${yc+spT/2+3}M${cx+7} ${yc-spT/2-3}L${cx+3} ${yc+spT/2+3}" stroke="${GC.condEdge}" stroke-width="1.2"/>`;
+  for(const[i,x]of[[1,xs0],[2,xs1]])s+=`<circle data-g="port-${i}" cx="${x}" cy="${yc}" r="6.5" fill="#fff" stroke="${GC.port}" stroke-width="2"/><circle cx="${x}" cy="${yc}" r="2.2" fill="${GC.port}"/>`;
+  s+=gT(x0,yT-8,'Port 1',{w:700,c:GC.port,d:'port-label-1'})+gT(x1,yT-8,'Port 2',{a:'end',w:700,c:GC.port,d:'port-label-2'});
+  s+=gT(x0+8,yT+16,'Dielectric · εr = '+gn(P.er),{w:600,c:GC.er,halo:1,d:'label-er'});
+  s+=gT(cx,yc+spT/2+18,'Embedded signal conductor',{a:'middle',w:700,c:GC.sig,halo:1,d:'label-signal'});
+  s+=`<path d="M${xs1+9} ${yc-spT/2}H${xb+5}M${xs1+9} ${yc+spT/2}H${xb+5}" stroke="${GC.dim}" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>`+gDimV(xb,yc-spT/2,yc+spT/2,spT<36,'dim-W')+gSideLabel(narrow,xb+9,yc,'W',W,'label-W');
+  s+=`<path d="M${xs0} ${yB+4}V${yL+5}M${xs1} ${yB+4}V${yL+5}" stroke="${GC.dim}" stroke-width="1" opacity=".7"/>`+gDimH(xs0,xs1,yL,false,'dim-L')+gT(cx,yL-7,`L = ${L} mm`,{a:'middle',w:700,c:GC.dimTxt,d:'label-L'});
+  const notes=[{t:'Ground planes hidden for visibility (above and below the dielectric)'},{t:'Width to scale with cross-section · length L not to scale'}];
+  if(clip)notes.push({t:'Strip width clipped to fit — NOT to scale in this view',c:GC.warn,w:700});
+  if(efield)notes.push({t:'E-field overlay is shown in the cross-section view'});
+  const nt=gNotes(notes.map(n=>({t:n.t,c:n.c||GC.ink,w:n.w||400,d:'note-top'})),cw,yL+26),ny=nt.y;s+=nt.s;
+  const desc=`Top view of a stripline. A signal strip of width W = ${W} mm and physical length L = ${L} mm is embedded in the dielectric between Port 1 on the left and Port 2 on the right. The ground planes lie above and below the dielectric and are hidden for visibility. Width is drawn to the same scale as the cross-section; length is not to scale.`;
+  return gSvg(cw,ny-8,'Stripline top view (schematic)',desc,s);
+}
+function renderGeo(){
+  const geo=$('geo'),ef=$('efToggle');
+  document.querySelectorAll('[data-view]').forEach(x=>{if(x.tagName==='BUTTON')x.setAttribute('aria-pressed',x.dataset.view===view?'true':'false')});
+  if(ef){ef.setAttribute('aria-checked',efield?'true':'false');ef.classList.toggle('on',efield)}
+  if(!P){geo.innerHTML='<div class="empty geo-na" role="status" style="width:100%"><strong>Geometry preview unavailable</strong><span>Fix the highlighted inputs to update the geometry</span></div>';$('geo-caption').textContent='Geometry preview unavailable';return}
+  const cw=Math.max(280,Math.min(880,Math.floor(geo.clientWidth-16)||640));geoCW=cw;
+  geo.innerHTML=view==='cross'?geoCross(cw):geoTop(cw);
+  $('geo-caption').textContent=view==='cross'?'Uniform dielectric · ideal TEM approximation':'Ground planes hidden in this view';
+}
+/* ═══════════════════════════════════════════════════════════════
+   PHASE 3 — Simulation UI.  Reads P (validated Phase 1 output) and the inputs of the simulation panel;
+   ALL physics comes from SP (STRIPLINE_SPARAM block).  Nothing here computes a transmission-line quantity
+   except unit/format conversions and the Smith-chart coordinate mapping.
+═══════════════════════════════════════════════════════════════ */
+let SIM=null,smithRef='50',smithShow={s11:true,gin:true},resultW=0;const HOV={};
+const SC={s11:'#1766b1',s21:'#119a8d',gin:'#c8641b',v:'#1766b1',i:'#c8641b',grid:'#e3eaf2',txt:'#7a8a9c',mark:'#6b4fb3'};
+const fn_=(v,d=3)=>Number.isFinite(v)?(+v.toFixed(d)===0?0:v).toFixed(d):'—';
+const fexp=(v,d=3)=>!Number.isFinite(v)?'—':(v!==0&&Math.abs(v)<1e-3?v.toExponential(2):v.toFixed(d));
+const ztxt=(z,d=2)=>!Number.isFinite(z[0])?'∞ (open)':fn_(z[0],d)+(z[1]<0?' − j':' + j')+fn_(Math.abs(z[1]),d);
+const gtxt=(g,d=4)=>SP.cabs(g)<1e-12?'0 (within numerical precision; phase undefined)':fexp(SP.cabs(g),d)+' ∠ '+fn_(SP.carg(g)*180/Math.PI,1)+'°';
+const vtxt=v=>!Number.isFinite(v)?'∞':(v>1000?'> 1000':fn_(v,2));
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const zNorm=(g)=>{const m=SP.cabs(g);if(m>=1-1e-12&&Math.abs(g[1])<1e-12&&g[0]>0)return[Infinity,0];return SP.cdiv(SP.cadd([1,0],g),SP.csub([1,0],g))};
+
+/* ---------- settings / validation / run ---------- */
+const SIMFIELDS={fstart:'Start',fstop:'Stop',points:'Points',tand:'tan δ',tcond:'Conductor thickness',sigma:'Conductivity'};
+const isBad=id=>!!($(id).validity&&$(id).validity.badInput);
+function markBad(id,m){const el=$(id);el.classList.toggle('bad',!!m);el.setAttribute('aria-invalid',m?'true':'false')}
+function syncSettings(){const m=$('lossMode').value;$('tand').disabled=m==='lossless';$('tcond').disabled=m!=='full';$('sigma').disabled=m!=='full'}
+function showMsg(errs,warns){
+  $('simMsg').innerHTML=errs.map(e=>`<div class="sim-err" role="alert">${esc(e)}</div>`).join('')+warns.map(w=>`<div class="sim-warn" role="status">${esc(w)}</div>`).join('');
+}
+function showEmpty(keep){
+  ran=false;SIM=null;fldInvalidate();
+  $('result').innerHTML='<div class="empty"><div style="font-size:31px;opacity:.5">▤</div><strong>Ready to explore your stripline</strong><span>Set design parameters and select Run simulation</span></div>';
+  if(!keep){$('simMsg').innerHTML='';Object.keys(SIMFIELDS).forEach(id=>markBad(id,''))}
+}
+function buildSim(){
+  const errs=[],warns=[];Object.keys(SIMFIELDS).forEach(id=>markBad(id,''));SIM=null;
+  if(!P||!last||!last.ok){errs.push('The design inputs are invalid — fix the highlighted fields in “Design parameters”, then run the simulation.');showMsg(errs,warns);return false}
+  if(!last.simOk){errs.push('The termination (load resistance / reactance) is invalid — fix it, then run the simulation.');showMsg(errs,warns);return false}
+  const sw=SP.validateSweep({start:$('fstart').value,stop:$('fstop').value,points:$('points').value,bad:{start:isBad('fstart'),stop:isBad('fstop'),points:isBad('points')}},{fcGHz:last.out.fc});
+  const map={start:'fstart',stop:'fstop',points:'points'};
+  for(const k in sw.errors){errs.push(SIMFIELDS[map[k]]+': '+sw.errors[k]);markBad(map[k],sw.errors[k])}
+  warns.push(...sw.warnings);
+  const tr=$('tcond').value.trim(),sr=$('sigma').value.trim();
+  const set={mode:$('lossMode').value,tand:$('tand').value,badTand:isBad('tand'),t:tr===''?'':Number(tr)*1e-6,badT:isBad('tcond'),sigma:sr===''?'':Number(sr)*1e6,badSigma:isBad('sigma')};
+  const st=SP.validateSettings(set,{b:P.b*1e-3},sw.ok?Math.min(sw.vals.start,P.f):P.f),smap={tand:'tand',t:'tcond',sigma:'sigma'};
+  for(const k in st.errors){const id=smap[k]||'lossMode';errs.push((SIMFIELDS[id]||'Loss model')+': '+st.errors[k]);markBad(id,st.errors[k])}
+  warns.push(...st.warnings);
+  const num=Object.assign({},set,{tand:Number(set.tand)});
+  const line={er:P.er,Z0:P.Z0,W:P.W*1e-3,b:P.b*1e-3,L:P.L*1e-3};
+  if(!errs.length){const ae=SP.checkAttenuation(line,num,Math.max(sw.vals.stop,P.f));if(ae)errs.push(ae)}
+  showMsg(errs,warns);if(errs.length)return false;
+  const ZL=[P.loadR,P.loadX],tp=SP.twoPort(P.f,line,num);
+  SIM={line,set:num,ZL,start:sw.vals.start,stop:sw.vals.stop,n:sw.vals.points,pts:SP.sweep(line,num,ZL,sw.vals.start,sw.vals.stop,sw.vals.points),
+       dp:{tp,rli:SP.rlIl(tp.S),term:SP.terminated(tp,line,ZL)},fd:P.f,fdIn:P.f>=sw.vals.start&&P.f<=sw.vals.stop,swIdx:0};
+  SIM.swIdx=SIM.fdIn?Math.round((P.f-SIM.start)/(SIM.stop-SIM.start)*(SIM.n-1)):(P.f<SIM.start?0:SIM.n-1);   // Phase 4: design f, else the nearest sweep sample
+  return true;
+}
+function refreshSim(){if(buildSim()){ran=true;renderResult();return true}showEmpty(true);return false}
+const fAt=i=>SIM.start+(SIM.stop-SIM.start)*i/(SIM.n-1);
+
+/* ---------- generic chart helpers ---------- */
+function niceStep(range,n){const raw=range/n,mg=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/mg;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*mg}
+function axisOf(lo,hi,n){const st=niceStep(hi-lo,n),a=Math.floor(lo/st+1e-9)*st,b=Math.ceil(hi/st-1e-9)*st,t=[];for(let v=a;v<=b+st*1e-6;v+=st)t.push(+v.toPrecision(12));return{lo:a,hi:b,t,st}}
+const tickTxt=(v,st)=>{const d=Math.min(6,Math.max(0,-Math.floor(Math.log10(st)+1e-9)));return(Math.abs(v)<st*1e-6?0:v).toFixed(d)};
+function xTicks(x0,x1,n){const st=niceStep(x1-x0,n),t=[];for(let v=Math.ceil(x0/st-1e-9)*st;v<=x1+st*1e-6;v+=st)t.push(+v.toPrecision(12));return{t,st}}
+/* o: {id, cw, h, xs, series:[{ys,color,name}], ylo, yhi, xlab, ylab, aria, marker:{x,label}|null, floorY, xfmt} */
+function chartSvg(o){
+  const cw=o.cw,h=o.h,narrow=cw<520,Lm=narrow?46:58,Rm=14,Tm=14,Bm=narrow?38:42,pw=cw-Lm-Rm,ph=h-Tm-Bm,xs=o.xs,x0=xs[0],x1=xs[xs.length-1],ay=axisOf(o.ylo,o.yhi,narrow?4:5);
+  const X=x=>Lm+(x-x0)/(x1-x0)*pw,Y=y=>Tm+(ay.hi-Math.max(ay.lo,Math.min(ay.hi,y)))/(ay.hi-ay.lo)*ph;let g='';
+  for(const v of ay.t)g+=`<line x1="${Lm}" x2="${cw-Rm}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${SC.grid}"/><text x="${Lm-7}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end" font-size="11" fill="${SC.txt}">${tickTxt(v,ay.st)}</text>`;
+  const xt=xTicks(x0,x1,narrow?4:6);for(const v of xt.t)g+=`<line x1="${X(v).toFixed(1)}" x2="${X(v).toFixed(1)}" y1="${Tm}" y2="${h-Bm}" stroke="#eef2f6"/><text x="${X(v).toFixed(1)}" y="${h-Bm+15}" text-anchor="middle" font-size="11" fill="${SC.txt}">${tickTxt(v,xt.st)}</text>`;
+  g+=`<rect x="${Lm}" y="${Tm}" width="${pw}" height="${ph}" fill="none" stroke="#cfd9e4"/>`;
+  if(o.floorY!==undefined&&o.floorY>ay.lo)g+=`<line x1="${Lm}" x2="${cw-Rm}" y1="${Y(o.floorY).toFixed(1)}" y2="${Y(o.floorY).toFixed(1)}" stroke="#9aa9ba" stroke-dasharray="2 4"/><text x="${cw-Rm-4}" y="${(Y(o.floorY)-4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#8392a4">display floor ${o.floorY} dB</text>`;
+  let p='';for(const s of o.series)p+=`<path d="${xs.map((x,i)=>(i?'L':'M')+X(x).toFixed(2)+','+Y(s.ys[i]).toFixed(2)).join(' ')}" fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linejoin="round" data-series="${esc(s.name)}"/>`;
+  let mk='';if(o.marker){const mx=X(o.marker.x),right=mx>cw-Rm-110;mk=`<line data-g="design-marker" x1="${mx.toFixed(1)}" x2="${mx.toFixed(1)}" y1="${Tm}" y2="${h-Bm}" stroke="${SC.mark}" stroke-width="1.6" stroke-dasharray="5 4"/><text data-g="design-marker-label" x="${(mx+(right?-5:5)).toFixed(1)}" y="${Tm+12}" text-anchor="${right?'end':'start'}" font-size="11" font-weight="700" fill="${SC.mark}">${esc(o.marker.label)}</text>`}
+  const cur=`<g class="cur" style="display:none"><line y1="${Tm}" y2="${h-Bm}" stroke="#3b4a5c" stroke-width="1"/>${o.series.map(s=>`<circle r="4" fill="${s.color}" stroke="#fff" stroke-width="1.5"/>`).join('')}</g>`;
+  HOV[o.id]={Lm,pw,x0,x1,xs,Y,X,h,cw,series:o.series};
+  return `<svg class="ch" data-chart="${o.id}" viewBox="0 0 ${cw} ${h}" width="${cw}" height="${h}" role="img" aria-label="${esc(o.aria)}">${g}${mk}${p}<text transform="translate(13 ${(Tm+ph/2).toFixed(0)}) rotate(-90)" font-size="12" text-anchor="middle" fill="#71839a">${esc(o.ylab)}</text><text x="${(Lm+pw/2).toFixed(0)}" y="${h-3}" text-anchor="middle" font-size="12" fill="#71839a">${esc(o.xlab)}</text>${cur}</svg>`;
+}
+function legend(items){return `<div class="lg">${items.map(i=>`<span><i class="key" style="background:${i.c}"></i>${i.t}</span>`).join('')}</div>`}
+function card(k,v,sub,cls){return `<div class="rcard${cls?' '+cls:''}"><div class="rk">${k}</div><div class="rv">${v}</div><div class="rs">${sub||'&nbsp;'}</div></div>`}
+/* hover: nearest sweep sample, cursor + readout */
+function attachHover(){
+  document.querySelectorAll('svg[data-chart]').forEach(svg=>{
+    const id=svg.dataset.chart,H=HOV[id],ro=document.getElementById('ro-'+id);if(!H||!ro)return;const cur=svg.querySelector('.cur'),def=ro.innerHTML;
+    const move=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*(H.cw/r.width);if(px<H.Lm||px>H.Lm+H.pw){leave();return}
+      const t=(px-H.Lm)/H.pw,i=Math.max(0,Math.min(H.xs.length-1,Math.round(t*(H.xs.length-1))));
+      cur.style.display='';cur.querySelector('line').setAttribute('x1',H.X(H.xs[i]));cur.querySelector('line').setAttribute('x2',H.X(H.xs[i]));
+      cur.querySelectorAll('circle').forEach((c,k)=>{c.setAttribute('cx',H.X(H.xs[i]));c.setAttribute('cy',H.Y(H.series[k].ys[i]))});ro.innerHTML=ROFN[id](i)};
+    const leave=()=>{cur.style.display='none';ro.innerHTML=def};
+    svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);svg.addEventListener('pointerleave',leave);
+  });
+}
+const ROFN={};
+
+/* ---------- view: S-parameters ---------- */
+function viewS(cw){
+  const d=SIM.dp,r=d.rli,g=d.tp.gam,L=SIM.line.L,aLdB=SP.NP_DB*g.alpha*L,h=cw<520?175:205,xs=SIM.pts.map(p=>p.f);
+  const il=SIM.pts.map(p=>-p.rli.il),rl=SIM.pts.map(p=>p.rli.s11dB);
+  let lo=Math.min(...il),hi=Math.max(...il,0);const span=Math.max(hi-lo,0.02);lo=hi-span*1.05;hi=hi+span*0.08;
+  const lo11=Math.min(...rl),hi11=Math.max(...rl);const s11lo=Math.min(lo11,hi11-10),s11hi=Math.min(hi11+Math.max(3,(hi11-s11lo)*0.08),6);
+  const mk=SIM.fdIn?{x:SIM.fd,label:'f_d = '+fn_(SIM.fd,3).replace(/\.?0+$/,'')+' GHz'}:null,sfx=SIM.set.mode==='lossless'?'lossless':SIM.set.mode==='dielectric'?'dielectric loss':'dielectric + conductor loss';
+  const rlTxt=r.rlAtLimit?'≥ 120':fn_(r.rl,2),rlSub=r.rlAtLimit?'display limit — ideal match (|S₁₁| ≤ 10⁻⁶)':'dB · −20 log|S₁₁|';
+  ROFN.s21=i=>`<b>f = ${fn_(xs[i],3)} GHz</b> · S₂₁ = ${fn_(il[i],4)} dB · IL = ${fn_(-il[i],4)} dB · ∠S₂₁ = ${fn_(SIM.pts[i].rli.phase21,1)}°`;
+  ROFN.s11=i=>`<b>f = ${fn_(xs[i],3)} GHz</b> · S₁₁ = ${fn_(rl[i],2)} dB${SIM.pts[i].rli.rlAtLimit?' (at display floor)':''} · |S₁₁| = ${fexp(SIM.pts[i].rli.m11,4)}`;
+  const note=(SIM.fdIn?'':`<div class="sim-warn">Design frequency ${fn_(SIM.fd,3)} GHz is outside the sweep ${fn_(SIM.start,3)}–${fn_(SIM.stop,3)} GHz, so no marker is drawn; the cards above are evaluated at the design frequency.</div>`);
+  const cards=card('Return loss',rlTxt,rlSub)+card('Insertion loss',fn_(r.il,4),'dB · −20 log|S₂₁| (includes mismatch)')+card('|S₁₁|',fexp(r.m11,4),'linear')+card('|S₂₁|',fn_(r.m21,5),'linear')+card('∠S₂₁',fn_(r.phase21,2),'degrees (wrapped)')
+    +card('Z<sub>c</sub>',fn_(SIM.line.Z0,3),'Ω · real, low-loss TEM')+card('Z<sub>ref</sub>','50','Ω · both ports')
+    +card('α<sub>c</sub> (conductor)',fexp(g.alphaC,4),'Np/m · '+fexp(g.alphaC*SP.NP_DB,4)+' dB/m')+card('α<sub>d</sub> (dielectric)',fexp(g.alphaD,4),'Np/m · '+fexp(g.alphaD*SP.NP_DB,4)+' dB/m')+card('α total',fexp(g.alpha,4),'Np/m · '+fexp(g.alpha*SP.NP_DB,4)+' dB/m');
+  return `<div data-view="sparams"><div class="sec-h">At the design frequency f<sub>d</sub> = ${fn_(SIM.fd,3)} GHz <span>(${sfx}; S-parameters are independent of the load)</span></div><div class="rcards">${cards}</div>
+  <div class="chart-note">Matched-line attenuation αL = ${fn_(aLdB,4)} dB; the insertion loss differs from it by ${fn_(r.il-aLdB,4)} dB because IL also contains impedance-mismatch (Z<sub>c</sub> ≠ 50 Ω) effects. ${r.rlAtLimit?'Return loss of an ideal match is infinite; it is shown at the practical display limit of 120 dB.':''}</div>${note}
+  <div class="ch-h"><span>Insertion S₂₁ (dB)</span> ${legend([{c:SC.s21,t:'S₂₁'}])}</div>${chartSvg({id:'s21',cw,h,xs,series:[{ys:il,color:SC.s21,name:'S21'}],ylo:lo,yhi:hi,xlab:'Frequency (GHz)',ylab:'|S₂₁| (dB)',aria:'S21 magnitude in dB versus frequency',marker:mk})}<div class="ro" id="ro-s21" aria-live="polite">${ROFN.s21(Math.max(0,Math.min(SIM.n-1,SIM.swIdx)))}</div>
+  <div class="ch-h"><span>Reflection S₁₁ (dB)</span> ${legend([{c:SC.s11,t:'S₁₁'}])}<span class="lg-n">50 Ω reference · floor −120 dB</span></div>${chartSvg({id:'s11',cw,h,xs,series:[{ys:rl,color:SC.s11,name:'S11'}],ylo:s11lo,yhi:s11hi,xlab:'Frequency (GHz)',ylab:'|S₁₁| (dB)',aria:'S11 magnitude in dB versus frequency',marker:mk,floorY:s11lo<=-119?-120:undefined})}<div class="ro" id="ro-s11" aria-live="polite">${ROFN.s11(Math.max(0,Math.min(SIM.n-1,SIM.swIdx)))}</div></div>`;
+}
+
+/* ---------- view: load & impedance ---------- */
+function viewLoad(cw){
+  const t=SIM.dp.term,g=SIM.dp.tp.gam,xs=SIM.pts.map(p=>p.f),db=SIM.pts.map(p=>Math.max(-120,20*Math.log10(Math.max(SP.cabs(p.term.gIn50),1e-6)))),h=cw<520?175:205;
+  const m50=SP.cabs(t.gIn50),rlIn=-20*Math.log10(Math.max(m50,1e-6)),mk=SIM.fdIn?{x:SIM.fd,label:'f_d'}:null;
+  ROFN.gin=i=>{const e=SIM.pts[i];return `<b>f = ${fn_(xs[i],3)} GHz</b> · Z<sub>in</sub> = ${ztxt(e.term.zin)} Ω · |Γ<sub>in</sub>| = ${fexp(SP.cabs(e.term.gIn50),4)} (${fn_(db[i],2)} dB)`};
+  const pre=`<div class="pre"><span>Set termination:</span><button type="button" class="pre-btn" data-pre="short">Short (0 Ω)</button><button type="button" class="pre-btn" data-pre="zc">Matched to Z<sub>c</sub></button><button type="button" class="pre-btn" data-pre="50">50 Ω</button><button type="button" class="pre-btn" data-pre="open">Open (10⁹ Ω)</button></div>`;
+  const cards=card('Load Z<sub>L</sub>',ztxt(t.ZL),'Ω · from the termination inputs')+card('Γ<sub>L</sub> (at load, ref Z<sub>c</sub>)',gtxt(t.gL),'(Z<sub>L</sub>−Z<sub>c</sub>)/(Z<sub>L</sub>+Z<sub>c</sub>)')
+   +card('Z<sub>in</sub> (source end)',ztxt(t.zin),'Ω · (A·Z<sub>L</sub>+B)/(C·Z<sub>L</sub>+D)')+card('Γ<sub>in</sub> (ref 50 Ω)',gtxt(t.gIn50),'what a 50 Ω source sees')
+   +card('Return loss at input',fn_(rlIn,2)+(m50<=1e-6?'+':''),'dB · −20 log|Γ<sub>in</sub>| (ref 50 Ω)')+card('Γ<sub>in</sub> (ref Z<sub>c</sub>)',gtxt(t.gInZc),'Γ<sub>L</sub>·e<sup>−2γL</sup>')
+   +card('VSWR at load (ref Z<sub>c</sub>)',vtxt(t.vswrLoad),'from |Γ<sub>L</sub>|')+card('VSWR at input (ref 50 Ω)',vtxt(t.vswrIn50),'from |Γ<sub>in</sub>|')+card('Two-port S₁₁ (for contrast)',fexp(SP.cabs(SIM.dp.tp.S.S11),4),'ports 50 Ω · independent of Z<sub>L</sub>');
+  const defs=`<div class="defs"><b>Three different reflection coefficients</b><ul><li><b>Γ<sub>L</sub></b> — at the <i>load</i> plane, referenced to Z<sub>c</sub>. Used for the standing waves.</li><li><b>Γ<sub>in</sub></b> — at the <i>source</i> end of the terminated line. Referenced to 50 Ω it is what the 50 Ω source sees; referenced to Z<sub>c</sub> it equals Γ<sub>L</sub>e<sup>−2γL</sup> (magnitude shrinks with line loss).</li><li><b>S₁₁</b> — the <i>two-port</i> (a line between two 50 Ω ports). It does not depend on the load.</li></ul>${Math.abs(t.ZL[0]-SIM.line.Z0)<1e-6&&Math.abs(t.ZL[1])<1e-9?'':''}</div>`;
+  return `<div data-view="load"><div class="sec-h">Terminated line at f<sub>d</sub> = ${fn_(SIM.fd,3)} GHz <span>(Z<sub>c</sub> = ${fn_(SIM.line.Z0,3)} Ω, L = ${fn_(SIM.line.L*1e3,2)} mm, α = ${fexp(g.alpha*SP.NP_DB,4)} dB/m)</span></div>${pre}<div class="rcards">${cards}</div>${defs}
+  <div class="ch-h"><span>Input reflection |Γ<sub>in</sub>| (dB, ref 50 Ω, terminated line)</span> ${legend([{c:SC.gin,t:'|Γ<sub>in</sub>|'}])}</div>${chartSvg({id:'gin',cw,h,xs,series:[{ys:db,color:SC.gin,name:'Gin'}],ylo:Math.min(-1,Math.min(...db)),yhi:Math.min(3,Math.max(...db)+Math.max(1,(Math.max(...db)-Math.min(...db))*0.08)),xlab:'Frequency (GHz)',ylab:'|Γin| (dB)',aria:'Input reflection coefficient magnitude in dB versus frequency for the terminated line',marker:mk,floorY:Math.min(...db)<=-119?-120:undefined})}<div class="ro" id="ro-gin" aria-live="polite">${ROFN.gin(Math.max(0,Math.min(SIM.n-1,SIM.swIdx)))}</div></div>`;
+}
+
+/* ---------- view: Smith chart ---------- */
+function smithSvg(side,traces,mkPts,extra){
+  const m=28,R=side/2-m,cx=side/2,cy=side/2,gx=g=>cx+R*g[0],gy=g=>cy-R*g[1];let s=`<defs><clipPath id="smClip"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath></defs>`;
+  const gc='#ccd8e4';s+=`<g fill="none" stroke="${gc}" stroke-width="1">`;
+  for(const r of[0.2,0.5,1,2,5])s+=`<circle cx="${(cx+R*r/(1+r)).toFixed(2)}" cy="${cy}" r="${(R/(1+r)).toFixed(2)}"/>`;
+  s+=`<g clip-path="url(#smClip)">`;for(const x of[0.2,0.5,1,2,5])for(const sg of[1,-1])s+=`<circle cx="${(cx+R).toFixed(2)}" cy="${(cy-sg*R/x).toFixed(2)}" r="${(R/x).toFixed(2)}"/>`;s+=`</g><line x1="${cx-R}" x2="${cx+R}" y1="${cy}" y2="${cy}"/></g><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#8fa3b8" stroke-width="1.4"/>`;
+  s+=`<g font-size="10" fill="${SC.txt}" text-anchor="middle">`;
+  for(const r of[0.2,0.5,1,2,5]){const gg=(r-1)/(r+1);s+=`<text x="${(cx+R*gg).toFixed(1)}" y="${cy+11}">${r}</text>`}
+  for(const x of[0.2,0.5,1,2,5])for(const sg of[1,-1]){const gr=[(x*x-1)/(x*x+1),sg*2*x/(x*x+1)],ox=gr[0]*1.0,oy=gr[1];s+=`<text x="${(cx+(R+11)*ox).toFixed(1)}" y="${(cy-(R+11)*oy+3.5).toFixed(1)}">${sg>0?'+':'−'}${x}</text>`}
+  s+=`</g>`;
+  if(extra&&extra.circle)s+=`<circle cx="${cx}" cy="${cy}" r="${(R*extra.circle).toFixed(2)}" fill="none" stroke="#7d8da0" stroke-dasharray="4 4" stroke-width="1.2" data-g="const-gamma"/>`;
+  for(const t of traces){if(!t.on)continue;const pts=t.g.map(g=>gx(g).toFixed(2)+','+gy(g).toFixed(2));s+=`<polyline data-g="${t.id}-trace" points="${pts.join(' ')}" fill="none" stroke="${t.c}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s+=`<circle cx="${gx(t.g[0]).toFixed(2)}" cy="${gy(t.g[0]).toFixed(2)}" r="3.6" fill="#fff" stroke="${t.c}" stroke-width="1.8" data-g="${t.id}-start"/>`}
+  for(const k of mkPts){if(!k.on)continue;s+=`<circle data-g="${k.id}-marker" cx="${gx(k.g).toFixed(2)}" cy="${gy(k.g).toFixed(2)}" r="6.2" fill="${k.c}" stroke="#fff" stroke-width="2"/>`}
+  s+=`<circle id="smHi" r="5" fill="none" stroke="#223" stroke-width="1.5" style="display:none"/>`;
+  return{svg:`<svg class="sm" data-smith="1" viewBox="0 0 ${side} ${side}" width="${side}" height="${side}" role="img" aria-label="Smith chart with normalised resistance and reactance grid">${s}</svg>`,gx,gy,R,cx,cy};
+}
+function viewSmith(cw){
+  const ref=smithRef,Zn=ref==='50'?50:SIM.line.Z0,t=SIM.dp.term,S11=SIM.dp.tp.S.S11;
+  const gS=SIM.pts.map(p=>p.tp.S.S11),gI=SIM.pts.map(p=>ref==='50'?p.term.gIn50:p.term.gInZc);
+  const showS=smithShow.s11&&ref==='50',showI=smithShow.gin;
+  const side=cw>=760?Math.min(480,cw-330):Math.min(cw,480);
+  const tr=[{id:'s11',g:gS,c:SC.s11,on:showS},{id:'gin',g:gI,c:SC.gin,on:showI}];
+  const dI=ref==='50'?t.gIn50:t.gInZc;
+  const mk=SIM.fdIn?[{id:'s11',g:S11,c:SC.s11,on:showS},{id:'gin',g:dI,c:SC.gin,on:showI}]:[];
+  const sm=smithSvg(side,tr,mk,ref==='zc'?{circle:SP.cabs(t.gL)}:null);
+  SIM.smith={gx:sm.gx,gy:sm.gy,tr,ref,Zn};
+  const nz=g=>{const z=zNorm(g);return Number.isFinite(z[0])?fn_(z[0],3)+(z[1]<0?' − j':' + j')+fn_(Math.abs(z[1]),3):'∞'};
+  const rd=(name,col,g,i)=>`<div class="sm-ro"><i class="key" style="background:${col}"></i><b>${name}</b><br>Γ = ${gtxt(g)}<br>z = ${nz(g)} (norm. to ${fn_(Zn,ref==='50'?0:3)} Ω) → Z = ${ztxt(SP.cscale(zNorm(g),Zn))} Ω</div>`;
+  ROFN.sm=i=>`<div class="sm-h">f = ${fn_(fAt(i),3)} GHz</div>${showS?rd('S₁₁ two-port (50 Ω)',SC.s11,gS[i]):''}${showI?rd('Γ<sub>in</sub> terminated line (ref '+(ref==='50'?'50 Ω':'Z<sub>c</sub> = '+fn_(Zn,2)+' Ω')+')',SC.gin,gI[i]):''}`;
+  const dIdx=SIM.fdIn?SIM.swIdx:0;
+  const ctl=`<div class="sm-ctl"><div class="seg" role="group" aria-label="Smith chart reference impedance"><button type="button" data-sref="50" class="${ref==='50'?'active':''}" aria-pressed="${ref==='50'}">Reference 50 Ω</button><button type="button" data-sref="zc" class="${ref==='zc'?'active':''}" aria-pressed="${ref==='zc'}">Reference Z<sub>c</sub></button></div>
+   <label class="chk"><input type="checkbox" id="shS" ${smithShow.s11?'checked':''} ${ref==='zc'?'disabled':''}><i class="key" style="background:${SC.s11}"></i><span>Two-port S₁₁ (50 Ω)</span></label><label class="chk"><input type="checkbox" id="shI" ${smithShow.gin?'checked':''}><i class="key" style="background:${SC.gin}"></i><span>Terminated-line Γ<sub>in</sub></span></label></div>`;
+  const note=ref==='50'?`Both traces use the 50 Ω reference of the ports. A line with Z<sub>c</sub> = 50 Ω matched to 50 Ω has S₁₁ = 0: its trace collapses to the chart centre. Grid: normalised r circles and ±x arcs; horizontal axis Re(Γ), vertical axis Im(Γ).`:`Referenced to Z<sub>c</sub> the two-port S₁₁ is identically 0, so only Γ<sub>in</sub> = Γ<sub>L</sub>e<sup>−2γL</sup> is shown. The dashed circle is |Γ<sub>L</sub>| = ${fexp(SP.cabs(t.gL),4)}: on a lossless line the locus follows it (constant |Γ|); with loss it spirals inward.`;
+  return `<div data-view="smith"><div class="sm-wrap"><div class="sm-chart">${sm.svg}</div><div class="sm-side">${ctl}<div class="sm-legend"><span>○ start ${fn_(SIM.start,3)} GHz</span><span>● ${SIM.fdIn?'design f<sub>d</sub> = '+fn_(SIM.fd,3)+' GHz':'(f<sub>d</sub> outside sweep — no marker)'}</span><span>end ${fn_(SIM.stop,3)} GHz</span></div><div class="ro sm-readout" id="ro-sm" aria-live="polite">${ROFN.sm(Math.max(0,Math.min(SIM.n-1,dIdx)))}</div><div class="chart-note">${note}${SIM.fdIn?'':' Readout shows the start frequency; hover the chart for other points.'}</div></div></div></div>`;
+}
+function attachSmith(){
+  const svg=document.querySelector('svg[data-smith]');if(!svg||!SIM.smith)return;const ro=$('ro-sm'),hi=svg.querySelector('#smHi'),def=ro.innerHTML,S=SIM.smith;
+  const move=e=>{const r=svg.getBoundingClientRect(),k=svg.viewBox.baseVal.width/r.width,px=(e.clientX-r.left)*k,py=(e.clientY-r.top)*k;let best=1e18,bi=-1,bg=null;
+    for(const t of S.tr){if(!t.on)continue;t.g.forEach((g,i)=>{const d=(S.gx(g)-px)**2+(S.gy(g)-py)**2;if(d<best){best=d;bi=i;bg=g}})}
+    if(bi<0||best>26*26){hi.style.display='none';ro.innerHTML=def;return}hi.style.display='';hi.setAttribute('cx',S.gx(bg));hi.setAttribute('cy',S.gy(bg));ro.innerHTML=ROFN.sm(bi)};
+  svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);svg.addEventListener('pointerleave',()=>{hi.style.display='none';ro.innerHTML=def});
+}
+
+/* ---------- view: standing waves ---------- */
+function swData(idx){
+  const f=fAt(idx),lam=SP.C0/(f*1e9*Math.sqrt(SIM.line.er)),N=Math.min(6000,Math.max(401,Math.ceil(24*SIM.line.L/lam)));
+  return{f,lam,under:24*SIM.line.L/lam>6000,sw:SP.standingWave(f,SIM.line,SIM.set,SIM.ZL,N)};
+}
+function swInner(cw){
+  const d=swData(SIM.swIdx),w=d.sw,zmm=w.z.map(z=>z*1e3),h=cw<520?200:235,ymax=Math.max(1.05,...w.V,...w.I)*1.06,aL=SP.NP_DB*w.alpha*SIM.line.L;
+  const t=SIM.dp.term,vs=SP.vswr(w.gL),pk=w.vmin>1e-9?w.vmax/w.vmin:Infinity;
+  ROFN.sw=i=>`<b>z = ${fn_(zmm[i],3)} mm</b> (${fn_(zmm[i]/(SIM.line.L*1e3)*100,1)} % of L) · |V| = ${fn_(w.V[i],4)} · |I|·Z<sub>c</sub> = ${fn_(w.I[i],4)}`;
+  const cards=card('Frequency',fn_(d.f,3),'GHz · λ<sub>g</sub> = '+fn_(d.lam*1e3,3)+' mm')+card('L / λ<sub>g</sub>',fn_(SIM.line.L/d.lam,3),'electrical length '+fn_(360*SIM.line.L/d.lam,1)+'°')
+    +card('|Γ<sub>L</sub>| (load, ref Z<sub>c</sub>)',fexp(SP.cabs(w.gL),4),'∠ '+fn_(SP.carg(w.gL)*180/Math.PI,1)+'°')+card('VSWR at load',vtxt(vs),'from |Γ<sub>L</sub>|')
+    +card('|V|<sub>max</sub> / |V|<sub>min</sub> on line',Number.isFinite(pk)?(pk>1000?'> 1000':fn_(pk,2)):'∞','measured on the plotted envelope')+card('One-way line loss',fn_(aL,4),'dB · α·L at this frequency');
+  const html=`<div class="rcards">${cards}</div><div class="ch-h"><span>Normalised voltage and current magnitude along the line</span> ${legend([{c:SC.v,t:'|V(z)|'},{c:SC.i,t:'|I(z)|·Z<sub>c</sub>'}])}</div>`+
+   chartSvg({id:'sw',cw,h,xs:zmm,series:[{ys:Array.from(w.V),color:SC.v,name:'V'},{ys:Array.from(w.I),color:SC.i,name:'I'}],ylo:0,yhi:ymax,xlab:'Position z along the line (mm):  source (0) → load ('+fn_(SIM.line.L*1e3,2)+' mm)',ylab:'normalised magnitude',aria:'Normalised voltage and current magnitude versus position along the line',marker:null})
+   +`<div class="ro" id="ro-sw" aria-live="polite">Hover the graph for values. Incident wave amplitude = 1 at the source end (z = 0).</div><div class="chart-note">Forward and backward waves: V(z) = e<sup>−γz</sup> + Γ<sub>L</sub>e<sup>−2γL</sup>e<sup>+γz</sup>, Z<sub>c</sub>I(z) = e<sup>−γz</sup> − Γ<sub>L</sub>e<sup>−2γL</sup>e<sup>+γz</sup>, with the loss model's γ = α + jβ at this frequency${SIM.set.mode==='lossless'?' (lossless: envelopes of a matched load are flat)':'; attenuation makes even a matched-load envelope decay as e<sup>−αz</sup>'}. ${d.under?'<b>The line is more than 250 wavelengths long; the envelope is under-sampled.</b>':''}</div>`;
+  return html;
+}
+function viewSwr(cw){
+  const hasF=SIM.n>1;
+  return `<div data-view="swr"><div class="sw-ctl"><label for="swF"><b>Frequency</b> <span id="swFv">${fn_(fAt(SIM.swIdx),3)} GHz</span></label><input type="range" id="swF" min="0" max="${SIM.n-1}" step="1" value="${SIM.swIdx}" aria-label="Standing-wave frequency (sweep index)" aria-valuetext="${fn_(fAt(SIM.swIdx),3)} GHz"><div class="sw-lim"><span>${fn_(SIM.start,3)} GHz</span><span>design f<sub>d</sub> = ${fn_(SIM.fd,3)} GHz${SIM.fdIn?'':' (outside the sweep)'}</span><span>${fn_(SIM.stop,3)} GHz</span></div></div><div id="swBody">${swInner(cw)}</div></div>`;
+}
+function attachSw(){
+  const sl=$('swF');if(!sl)return;
+  sl.addEventListener('input',()=>{SIM.swIdx=+sl.value;const f=fn_(fAt(SIM.swIdx),3);$('swFv').textContent=f+' GHz';sl.setAttribute('aria-valuetext',f+' GHz');$('swBody').innerHTML=swInner(resultW);attachHover()});
+}
+
+/* ---------- view: equivalent circuit (distributed-line + educational RLGC section) ---------- */
+function viewCircuit(){
+  const pu=SP.perUnitLength(SIM.fd,SIM.line,SIM.set),g=pu.gam,Lm=SIM.line.L*1e3,lam=SP.C0/(SIM.fd*1e9*Math.sqrt(SIM.line.er))*1e3;
+  const cards=card('L′',fn_(pu.Lp*1e9,3),'nH/m · Z<sub>c</sub>√εr/c₀')+card('C′',fn_(pu.Cp*1e12,3),'pF/m · √εr/(Z<sub>c</sub>c₀)')+card('R′ (conductor)',fexp(pu.Rp,4),'Ω/m · 2α<sub>c</sub>Z<sub>c</sub>')+card('G′ (dielectric)',fexp(pu.Gp,4),'S/m · 2α<sub>d</sub>/Z<sub>c</sub>')
+   +card('γ = α + jβ',fexp(g.alpha,4)+' + j'+fn_(g.beta,2),'Np/m + rad/m at f<sub>d</sub>')+card('λ<sub>g</sub>',fn_(lam,3),'mm at f<sub>d</sub>');
+  // One purely illustrative infinitesimal section. The simulation itself does NOT
+  // cascade these elements: SP.abcd() still uses the continuous γ,Zc line.
+  const dzM=SIM.line.L/100, dzMm=dzM*1e3;
+  const elR=pu.Rp*dzM,elL=pu.Lp*dzM,elG=pu.Gp*dzM,elC=pu.Cp*dzM;
+  const sectionCards=`<div class="rlgc-values" aria-label="Illustrative element values for one segment">
+    <div class="rlgc-val"><div class="rlgc-val-label">Series resistance · R′Δz</div><div class="rlgc-val-num">${fexp(elR*1e3,4)} mΩ</div><div class="rlgc-val-sub">Conductor loss</div></div>
+    <div class="rlgc-val"><div class="rlgc-val-label">Series inductance · L′Δz</div><div class="rlgc-val-num">${fexp(elL*1e12,4)} pH</div><div class="rlgc-val-sub">Magnetic energy storage</div></div>
+    <div class="rlgc-val"><div class="rlgc-val-label">Shunt conductance · G′Δz</div><div class="rlgc-val-num">${fexp(elG*1e6,4)} µS</div><div class="rlgc-val-sub">Resistor value = ${elG>0?fexp(1/elG,4)+' Ω':'∞ Ω (open circuit)'}</div></div>
+    <div class="rlgc-val"><div class="rlgc-val-label">Shunt capacitance · C′Δz</div><div class="rlgc-val-num">${fexp(elC*1e15,4)} fF</div><div class="rlgc-val-sub">Electric energy storage</div></div>
+  </div>`;
+  const rlgcSvg=`<svg class="rlgc-diagram" viewBox="0 0 920 309" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rlgc-title rlgc-desc">
+    <title id="rlgc-title">Distributed RLGC equivalent circuit for a small stripline section</title>
+    <desc id="rlgc-desc">From left to right, the signal path has a series resistor R prime times delta z followed by a series inductor L prime times delta z. At its output node are two parallel branches down to the ground return: a shunt resistor whose conductance is G prime times delta z, and a shunt capacitor C prime times delta z. This section is repeated along the stripline, and is only illustrative.</desc>
+    <rect x="10" y="7" width="900" height="292" rx="10" fill="#fff" stroke="#e6edf5"/>
+    <g fill="none" stroke="#2c719e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <!-- upper signal wire and series R -->
+      <path d="M55 100 H164 M260 100 H318 M468 100 H865"/>
+      <rect x="164" y="86" width="96" height="28" rx="3" fill="#fcebd7" stroke="#ad7631" stroke-width="2.4"/>
+      <!-- series L, four winding arches -->
+      <path d="M318 100 C329 60 344 60 355 100 C366 60 381 60 392 100 C403 60 418 60 429 100 C440 60 455 60 466 100" stroke="#ad7631"/>
+      <!-- G shunt resistive branch -->
+      <path d="M571 100 V146 M571 205 V253"/>
+      <rect x="559" y="146" width="24" height="59" rx="2" fill="#eef6fd" stroke="#2c719e" stroke-width="2.4"/>
+      <!-- C shunt branch -->
+      <path d="M738 100 V155 M738 177 V253"/>
+      <path d="M708 155 H768 M708 177 H768" stroke="#ad7631" stroke-width="3.8"/>
+      <!-- return/ground rail -->
+      <path d="M55 253 H865"/>
+    </g>
+    <g fill="#1766b1">
+      <circle cx="55" cy="100" r="5.5"/><circle cx="865" cy="100" r="5.5"/>
+      <circle cx="55" cy="253" r="5.5"/><circle cx="865" cy="253" r="5.5"/>
+      <circle cx="571" cy="100" r="4"/><circle cx="738" cy="100" r="4"/>
+      <circle cx="571" cy="253" r="4"/><circle cx="738" cy="253" r="4"/>
+    </g>
+    <g fill="#2a4e6b" font-size="15" font-weight="650" text-anchor="middle">
+      <text x="212" y="67">R′Δz</text><text x="392" y="44">L′Δz</text>
+      <text x="513" y="177">G′Δz</text><text x="791" y="173">C′Δz</text>
+    </g>
+    <g fill="#647d95" font-size="12.5">
+      <text x="55" y="78" text-anchor="middle">Input</text>
+      <text x="865" y="78" text-anchor="middle">Output</text>
+      <text x="460" y="276" text-anchor="middle">Ground / return conductor</text>
+      <text x="571" y="225" text-anchor="end" font-size="11">1 / (G′Δz)</text>
+      <text x="460" y="24" text-anchor="middle" font-size="11.5">Series R–L and parallel shunt G–C</text>
+    </g>
+  </svg>`;
+  // Compact portrait-format alternative: normal desktop SVG becomes unreadable at 390 px.
+  const rlgcMobileSvg=`<svg class="rlgc-mobile-diagram" viewBox="0 0 338 274" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rlgc-mob-title rlgc-mob-desc">
+    <title id="rlgc-mob-title">RLGC section — mobile view</title>
+    <desc id="rlgc-mob-desc">Top signal conductor passes through series resistance R prime delta z and inductance L prime delta z. Shunt conductance G prime delta z and capacitance C prime delta z connect from signal to ground/return.</desc>
+    <rect x="1" y="1" width="336" height="272" rx="9" fill="#fff" stroke="#e6edf5"/>
+    <g fill="none" stroke="#2c719e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 78 H43 M94 78 H110 M185 78 H323"/>
+      <rect x="43" y="66" width="51" height="24" rx="2" fill="#fcebd7" stroke="#ad7631"/>
+      <path d="M110 78 C116 51 126 51 132 78 C138 51 148 51 154 78 C160 51 170 51 176 78 C179 65 183 66 185 78" stroke="#ad7631"/>
+      <path d="M211 78 V130 M211 173 V225"/><rect x="201" y="130" width="20" height="43" rx="2" fill="#eef6fd" stroke="#2c719e"/>
+      <path d="M286 78 V132 M286 148 V225"/><path d="M267 132 H305 M267 148 H305" stroke="#ad7631" stroke-width="3.4"/>
+      <path d="M16 225 H323"/>
+    </g>
+    <g fill="#1766b1"><circle cx="16" cy="78" r="3.5"/><circle cx="323" cy="78" r="3.5"/><circle cx="16" cy="225" r="3.5"/><circle cx="323" cy="225" r="3.5"/><circle cx="211" cy="78" r="3.4"/><circle cx="286" cy="78" r="3.4"/></g>
+    <g fill="#244761" font-size="12" font-weight="700" text-anchor="middle">
+      <text x="69" y="48">R′Δz</text><text x="150" y="36">L′Δz</text>
+      <text x="211" y="118">G′Δz</text><text x="286" y="118">C′Δz</text>
+    </g>
+    <g fill="#637d95" font-size="10.5"><text x="16" y="61">In</text><text x="323" y="61" text-anchor="end">Out</text>
+      <text x="169" y="251" text-anchor="middle">Ground / return conductor</text>
+      <text x="169" y="266" text-anchor="middle">G′Δz = 1 / R<tspan font-size="8" dy="2">sh</tspan></text>
+    </g>
+  </svg>`;
+  return `<div data-view="circuit">
+    <div class="sec-h">Distributed transmission-line model</div>
+    <div style="display:grid;place-items:center;text-align:center;color:#6c8097"><svg viewBox="0 0 680 120" style="width:100%;max-width:740px" role="img" aria-label="Uniform transmission line between two ports"><rect x="108" y="23" width="444" height="75" rx="8" fill="#f4f8fc" stroke="#b8d2e6"/><path d="M20 62 H108 M552 62 H660" stroke="#3076a8" stroke-width="3"/><circle cx="20" cy="62" r="6" fill="#1766b1"/><circle cx="660" cy="62" r="6" fill="#1766b1"/><path d="M138 46 H522 M138 78 H522" stroke="#7f9db5" stroke-width="2"/><text x="330" y="38" text-anchor="middle" fill="#1f659b" font-size="13">Uniform transmission line (distributed)</text><text x="330" y="68" text-anchor="middle" fill="#244761" font-size="17">Z<tspan font-size="12" dy="3">c</tspan><tspan dy="-3"> = ${fn_(SIM.line.Z0,2)} Ω</tspan></text><text x="330" y="92" text-anchor="middle" fill="#617e97" font-size="12">L = ${fn_(Lm,2)} mm · εr = ${fn_(SIM.line.er,3)} · ports 50 Ω</text></svg></div>
+    <section class="rlgc-section" aria-label="RLGC equivalent circuit section">
+      <div class="sec-h">RLGC equivalent circuit — one small section Δz</div>
+      <p class="rlgc-intro">Series resistance and inductance; shunt dielectric conductance and capacitance to the ground/return. This elementary cell represents a short part of the line.</p>
+      ${rlgcSvg}${rlgcMobileSvg}
+      <div class="rlgc-intro">Illustrative section: Δz = L / 100 = <b>${fexp(dzMm,4)} mm</b> (100 sections across ${fn_(Lm,3)} mm)</div>
+      ${sectionCards}
+      <p class="rlgc-note"><b>Interpretation:</b> The G′Δz branch is a <i>conductance</i>; its equivalent parallel resistance is 1/(G′Δz), or an open circuit when G′ = 0. R′ and L′ are series elements; C′ and G′ are shunt elements. This example is an illustrative discretization, <b>not</b> the circuit used to compute the S-parameters.</p>
+    </section>
+    <div class="sec-h">Per-unit-length (telegrapher) parameters at f<sub>d</sub> = ${fn_(SIM.fd,3)} GHz <span>(${SIM.set.mode==='lossless'?'lossless':SIM.set.mode==='dielectric'?'dielectric loss only':'dielectric + conductor loss'})</span></div>
+    <div class="rcards">${cards}</div>
+    <div class="soft-note" style="margin-top:12px"><b>How to read this.</b> S-parameters are computed from the <i>continuous distributed line</i> ABCD matrix (cosh γL, Z<sub>c</sub> sinh γL, …), not from a finite lumped-element ladder. R′, L′, G′ and C′ above are per-unit-length quantities implied by Z<sub>c</sub>, β and α using the existing low-loss approximations. The RLGC diagram illustrates the telegrapher model; it is not a separate full-wave simulation.</div>
+  </div>`;
+}
+
+/* ---------- view: field (Phase 2 conceptual content, unchanged) ---------- */
+/* ═══════════════════════════════════════════════════════════════════════════════
+   PHASE 4 — Field distribution tab (UI).  STRIPLINE_FIELD_UI_BEGIN
+   Physics: FP (phasors from SP).  Geometry helpers reused from Phase 2: geoLayout, geoScale, gT, gHead, gVHead,
+   gDimH, gDimV, gSideLabel, gn, GC.  Frequency index is SIM.swIdx (shared with the Standing Waves tab).
+   The transverse pattern is a NORMALISED ILLUSTRATION: stroke strength = |value| / FP.FULL_SCALE; no V/m or A/m.
+═══════════════════════════════════════════════════════════════════════════════ */
+const FS={view:'E',zk:500,phase:0,playing:false,raf:0,t0:0,simRef:null,cache:null,reduced:false};
+const FSPEED=72;                       // deg of RF phase per second of wall-clock (≈ 5 s per cycle) — NOT real-time GHz playback
+const FC={e:'#1475aa',h:'#7b3fb0',env:'#9bbfd6',envH:'#c9b0e0'};
+const FPTS=241;
+const fv_=x=>{if(!Number.isFinite(x))return'—';const a=Math.abs(x);if(a<=FP.ROUNDOFF_ABS)return'0.000';return(a<5e-4?x.toExponential(1):x.toFixed(3)).replace('-','−')};   // tiny but real values are shown in exponent form, never as an exact 0
+const fa_=x=>Number.isFinite(x)?((Math.abs(x)<0.05?0:x).toFixed(1)+'°').replace('-','−'):'—';
+
+/* ---- animation lifecycle ---- */
+function fldCancel(){if(FS.raf){cancelAnimationFrame(FS.raf);FS.raf=0}}
+function fldBtns(){const p=document.getElementById('fldPlay'),q=document.getElementById('fldPause');
+  if(p)p.setAttribute('aria-pressed',FS.playing?'true':'false');if(q)q.setAttribute('aria-pressed',FS.playing?'false':'true')}
+function fldHalt(){fldCancel();FS.playing=false;FS.t0=0;fldBtns()}
+function fldAlive(){const f=document.getElementById('fldFig');return !!(ran&&SIM&&resultTab==='field'&&f&&f.isConnected&&f.offsetParent!==null&&!document.hidden)}
+function fldTick(ts){
+  FS.raf=0;
+  if(!FS.playing||!fldAlive()){fldHalt();return}
+  if(!FS.t0)FS.t0=ts;
+  const dt=Math.min(0.1,Math.max(0,(ts-FS.t0)/1000));FS.t0=ts;
+  FS.phase=(FS.phase+FSPEED*dt)%360;
+  fldDraw(true);
+  FS.raf=requestAnimationFrame(fldTick);
+}
+function fldPlay(){
+  FS.reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if(FS.reduced){FS.phase=(Math.round(FS.phase/45)*45+45)%360;fldHalt();fldDraw();return}   // reduced motion: one discrete 45° step per press, no loop
+  fldCancel();FS.playing=true;FS.t0=0;fldBtns();FS.raf=requestAnimationFrame(fldTick);
+}
+function fldReset(){fldHalt();FS.phase=0;fldDraw()}
+/* new / invalidated simulation: stop and return the phase to 0 (view choice and position are kept) */
+function fldInvalidate(){fldHalt();FS.phase=0;FS.cache=null;FS.simRef=null}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)fldHalt()});
+window.addEventListener('pagehide',fldHalt);
+
+/* ---- state helpers ---- */
+function fldCtx(){
+  const c=FS.cache;if(c&&c.sim===SIM&&c.idx===SIM.swIdx)return c;
+  const f=fAt(SIM.swIdx),ctx=FP.context(f,SIM.line,SIM.set,SIM.ZL),pr=FP.profile(ctx,FPTS);
+  return FS.cache={sim:SIM,idx:SIM.swIdx,ctx:ctx,pr:pr};
+}
+function fldCase(ctx){
+  const gm=SP.cabs(ctx.gL),R=SIM.ZL[0],X=SIM.ZL[1],aDB=SP.NP_DB*ctx.alpha*ctx.L,lossy=aDB>1e-9,lossTxt=lossy?` Loss: α = ${fn_(SP.NP_DB*ctx.alpha,3)} dB/m (αL = ${fn_(aDB,3)} dB).`:' Lossless line.';
+  let name,txt;
+  if(R<1e-9&&Math.abs(X)<1e-9){name='Short circuit (ZL = 0)';txt='V(L) = 0, so E vanishes at the load; |Zc·I(L)| is at its maximum. Standing wave with a voltage node at z = L.'}
+  else if(gm>0.9999&&Math.abs(X)<1e-9&&R>0){name='Open circuit (high-impedance approximation)';txt='I(L) ≈ 0, so no H is drawn at the load; |V(L)| is at its maximum. Standing wave with a current node at z = L.'}
+  else if(gm<1e-6){name=lossy?'Matched, lossy (ZL = Zc)':'Matched (ZL = Zc)';txt=lossy?'Only a forward wave: |V| and |Zc·I| decay toward the load as e^(−αz); the instantaneous pattern travels toward +z.':'Only a forward wave: |V| and |Zc·I| are constant along z; the instantaneous pattern travels toward the load.'}
+  else{name='Mismatched load';txt=`Forward and reflected waves coexist (|ΓL| = ${fn_(gm,3)}): the envelopes vary along z and the pattern is partly standing.`}
+  return{name,txt:txt+lossTxt,gm};
+}
+const fldZ=()=>SIM.line.L*FS.zk/1000;
+
+/* ---- cross-section figure (stripline, symmetric, TEM) ---- */
+function fldE(g,fa,comb){
+  if(fa.eZero)return '';
+  const s=Math.min(1,Math.abs(fa.eRel)),sw=(0.9+3.1*s).toFixed(2),op=(0.3+0.7*s).toFixed(2),out=fa.eDir==='out';
+  const top=g.yc-g.tH/2,bot=g.yc+g.tH/2,a=`fill="none" stroke="${FC.e}" stroke-width="${sw}" marker-end="url(#fEarr)"`;
+  const n=Math.max(2,Math.min(8,2*Math.floor(g.sp/36)+2)),half=Math.max(0,g.sp/2-5);let o='';
+  const P1=(x,y1,y2)=>out?`M${x} ${y1}L${x} ${y2}`:`M${x} ${y2}L${x} ${y1}`;      // path runs in the field direction
+  for(let i=0;i<n;i++){const x=(g.cx-half+2*half*i/(n-1)).toFixed(2);
+    o+=`<path class="ef-a" data-dir="${out?'out':'in'}" d="${P1(x,top,g.yI1)}" ${a} opacity="${op}"/><path class="ef-a" data-dir="${out?'out':'in'}" d="${P1(x,bot,g.yI2)}" ${a} opacity="${op}"/>`}
+  for(const sg of[-1,1])for(const k of(comb?[1]:[1,2])){
+    const ex=sg>0?g.xr:g.xl,d=k*0.17*g.bpx,xe=ex+sg*d;if(xe<g.x0+8||xe>g.x1-8)continue;
+    const cxp=(ex+sg*d*1.15).toFixed(2),yu=(g.yc-(g.yc-g.yI1)*0.55).toFixed(2),yd=(g.yc+(g.yI2-g.yc)*0.55).toFixed(2),e0=ex.toFixed(2),e1=xe.toFixed(2);
+    const up=out?`M${e0} ${top}Q${cxp} ${yu} ${e1} ${g.yI1}`:`M${e1} ${g.yI1}Q${cxp} ${yu} ${e0} ${top}`,dn=out?`M${e0} ${bot}Q${cxp} ${yd} ${e1} ${g.yI2}`:`M${e1} ${g.yI2}Q${cxp} ${yd} ${e0} ${bot}`;
+    o+=`<path class="ef-a" data-fringe="1" data-dir="${out?'out':'in'}" d="${up}" ${a} opacity="${(op*0.85).toFixed(2)}"/><path class="ef-a" data-fringe="1" data-dir="${out?'out':'in'}" d="${dn}" ${a} opacity="${(op*0.85).toFixed(2)}"/>`}
+  return `<g data-g="efield">${o}</g>`;
+}
+function fldH(g,fa,comb){
+  if(fa.hZero)return '';
+  const s=Math.min(1,Math.abs(fa.hRel)),sw=(0.9+3.1*s).toFixed(2),op=(0.3+0.7*s).toFixed(2),ccw=fa.hDir==='ccw';
+  const maxRx=(g.x1-g.x0)/2-10,col=FC.h,hd=1;let o='';
+  for(const[kx,ky]of[[0.22,0.40],[0.55,0.66],[1.05,0.90]]){
+    const ry=ky*g.bpx/2,rx=Math.min(maxRx,g.sp/2+kx*g.bpx);
+    o+=`<ellipse class="h-loop" data-dir="${ccw?'ccw':'cw'}" cx="${g.cx}" cy="${g.yc}" rx="${rx.toFixed(2)}" ry="${ry.toFixed(2)}" fill="none" stroke="${col}" stroke-width="${sw}"${comb?' stroke-dasharray="7 4"':''} opacity="${op}"/>`;
+    const dT=ccw?-1:1,dR=ccw?-1:1;                                 // ccw: top → left, bottom → right, right side up, left side down
+    const ah=`fill="none" stroke="${col}" stroke-width="${(+sw*0.9+0.4).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round" opacity="${op}"`;
+    o+=`<path class="h-a" data-at="top" d="${gHead(g.cx,g.yc-ry,dT)}" ${ah}/><path class="h-a" data-at="bottom" d="${gHead(g.cx,g.yc+ry,-dT)}" ${ah}/>`
+      +`<path class="h-a" data-at="right" d="${gVHead(g.cx+rx,g.yc,dR)}" ${ah}/><path class="h-a" data-at="left" d="${gVHead(g.cx-rx,g.yc,-dR)}" ${ah}/>`;
+  }
+  return `<g data-g="hfield">${o}</g>`;
+}
+/* ⊙ current out of the page (+z), ⊗ into the page: strip carries i, each ground plane carries −i/2 (return current) */
+function fldCur(g,fa){
+  const col=FC.h,r=5.6,sym=(x,y,out)=>`<g class="cur" data-cur="${out?'out':'in'}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#fff" stroke="${col}" stroke-width="1.4"/>`
+    +(out?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.9" fill="${col}"/>`:`<path d="M${(x-2.8).toFixed(1)} ${(y-2.8).toFixed(1)}L${(x+2.8).toFixed(1)} ${(y+2.8).toFixed(1)}M${(x+2.8).toFixed(1)} ${(y-2.8).toFixed(1)}L${(x-2.8).toFixed(1)} ${(y+2.8).toFixed(1)}" stroke="${col}" stroke-width="1.4"/>`)+`</g>`;
+  if(fa.hZero)return '';
+  const out=fa.hDir==='ccw';let o=`<g data-g="currents">`+sym(g.cx,g.yc,out);
+  const xa=Math.max(g.x0+(g.x1-g.x0)*0.55,g.x0+172),xb=g.x1-12,cnt=xb-xa>=48?3:xb-xa>=22?2:1;      /* right of the plane labels (≈150 px) */
+  for(let k=0;k<cnt;k++){const x=cnt===1?xb:xa+(xb-xa)*k/(cnt-1);o+=sym(x,g.yPT+g.pt/2,!out)+sym(x,g.yI2+g.pt/2,!out)}
+  return o+`</g>`;
+}
+function fldCross(cw,fa,view){
+  const Ly=geoLayout(cw),S=geoScale(cw,P.W,P.b,Ly),{narrow,mL,mR}=Ly;
+  const x0=mL,x1=cw-mR,cx=(x0+x1)/2,bpx=S.bpx,pt=16,yPT=6,yI1=yPT+pt,yI2=yI1+bpx,yc=yI1+bpx/2,tH=6,sp=S.sp,xl=cx-sp/2,xr=cx+sp/2;
+  const xb=x1+(narrow?20:26),yW=yI2+pt+24,W=gn(SIM.line.W*1e3),b=gn(SIM.line.b*1e3),er=gn(SIM.line.er);
+  const g={cx,xl,xr,sp,yc,tH,yI1,yI2,bpx,x0,x1,yPT,pt};
+  let s=`<rect data-g="dielectric" x="${x0}" y="${yI1}" width="${x1-x0}" height="${bpx}" fill="${GC.diel}"/><rect x="${x0}" y="${yI1}" width="${x1-x0}" height="${bpx}" fill="url(#fhatch)"/>`;
+  s+=`<path d="M${xl} ${yc+tH/2}V${yI2}M${xr} ${yc+tH/2}V${yI2}" stroke="${GC.dim}" stroke-width="1" stroke-dasharray="3 3" opacity=".45"/>`;
+  if(view!=='H')s+=fldE(g,fa,view==='EH');
+  if(view!=='E')s+=fldH(g,fa,view==='EH');
+  s+=`<rect data-g="plane-top" x="${x0-8}" y="${yPT}" width="${x1-x0+16}" height="${pt}" rx="3" fill="${GC.gnd}"/><rect data-g="plane-bottom" x="${x0-8}" y="${yI2}" width="${x1-x0+16}" height="${pt}" rx="3" fill="${GC.gnd}"/>`;
+  s+=gT(x0+2,yPT+pt/2+4,'TOP GROUND PLANE',{s:11,w:700,c:GC.gndInk,d:'plane-label'})+gT(x0+2,yI2+pt/2+4,'BOTTOM GROUND PLANE',{s:11,w:700,c:GC.gndInk,d:'plane-label'});
+  s+=`<rect data-g="strip" x="${xl}" y="${yc-tH/2}" width="${sp}" height="${tH}" rx="2" fill="${GC.cond}" stroke="${GC.condEdge}"/>`;
+  if(view!=='E')s+=fldCur(g,fa);
+  s+=gT(cx,yc-12,'Signal conductor',{a:'middle',w:700,c:GC.sig,halo:1,d:'label-signal'});
+  s+=gT(x0+8,yI1+15,'Dielectric · εr = '+er,{w:600,c:GC.er,halo:1,d:'label-er'});
+  const msgs=[];if(view!=='H'&&fa.eZero)msgs.push([fa.eLevel==='below'?(narrow?'v < display threshold':'v(z,φ) below display threshold → E not drawn'):(narrow?'v ≈ 0 → no E-field':'v(z,φ) ≈ 0 → no instantaneous E-field'),FC.e,'ef-zero']);if(view!=='E'&&fa.hZero)msgs.push([fa.hLevel==='below'?(narrow?'Zc·i < display threshold':'Zc·i(z,φ) below display threshold → H not drawn'):(narrow?'Zc·i ≈ 0 → no H-field':'Zc·i(z,φ) ≈ 0 → no instantaneous H-field'),FC.h,'hf-zero']);
+  msgs.forEach((m,i)=>{s+=gT(cx,yc+bpx*0.2+i*17+(msgs.length>1?0:6),m[0],{a:'middle',s:11.5,w:700,c:m[1],halo:1,d:m[2]})});
+  s+=`<path d="M${xl} ${yI2+pt+3}V${yW+5}M${xr} ${yI2+pt+3}V${yW+5}" stroke="${GC.dim}" stroke-width="1" opacity=".7"/>`+gDimH(xl,xr,yW,sp<36,'dim-W')+gT(cx,yW+19,`W = ${W} mm`,{a:'middle',w:700,c:GC.dimTxt,d:'label-W'});
+  s+=`<path d="M${x1+10} ${yI1}H${xb+5}M${x1+10} ${yI2}H${xb+5}" stroke="${GC.dim}" stroke-width="1" opacity=".7"/>`+gDimV(xb,yI1,yI2,false,'dim-b')+gSideLabel(narrow,xb+9,yc,'b',b,'label-b');
+  const ch=yW+27,t=`Stripline cross-section at z = ${fn_(fa.z*1e3,2)} mm, phase ${fn_(FS.phase,0)} degrees`;
+  return{ch,svg:`<svg class="fsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${cw} ${ch}" role="img" aria-label="${t}" data-view="fcross"><defs><pattern id="fhatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7 L7 0" stroke="#b5dce6" stroke-width=".65" opacity=".7"/></pattern><marker id="fEarr" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="${FC.e}"/></marker></defs>${s}</svg>`};
+}
+
+/* ---- compact longitudinal indication: instantaneous v(z,φ) / Zc·i(z,φ) with ±envelope and the observation marker ---- */
+function fldLong(cw,h,ctx,pr,fa,view){
+  const ml=34,mr=12,mt=10,mb=34,pw=cw-ml-mr,ph=h-mt-mb,fs=FP.FULL_SCALE,L=ctx.L;
+  const X=z=>ml+pw*z/L,Y=v=>mt+ph*(1-(v+fs)/(2*fs)),ip=FP.instantProfile(pr,FS.phase);
+  const path=(arr,sg)=>{let d='';for(let i=0;i<pr.N;i++)d+=(i?'L':'M')+X(pr.z[i]).toFixed(1)+' '+Y(sg*arr[i]).toFixed(1);return d};
+  let s='';
+  for(const v of[-2,-1,0,1,2])s+=`<path d="M${ml} ${Y(v).toFixed(1)}H${ml+pw}" stroke="${v===0?'#9db0c3':'#e3ebf3'}" stroke-width="${v===0?1.2:1}"/>`+gT(ml-5,Y(v)+4,String(v).replace('-','−'),{a:'end',s:10.5,c:'#6a7f94'});
+  s+=`<path d="M${ml} ${mt}V${mt+ph}" stroke="#9db0c3"/>`;
+  if(view!=='H')s+=`<path d="${path(pr.mV,1)}" fill="none" stroke="${FC.env}" stroke-width="1.4" stroke-dasharray="5 4" data-g="env-v"/><path d="${path(pr.mV,-1)}" fill="none" stroke="${FC.env}" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+  if(view!=='E')s+=`<path d="${path(pr.mI,1)}" fill="none" stroke="${FC.envH}" stroke-width="1.4" stroke-dasharray="5 4" data-g="env-i"/><path d="${path(pr.mI,-1)}" fill="none" stroke="${FC.envH}" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+  if(view!=='H')s+=`<path d="${path(ip.v,1)}" fill="none" stroke="${FC.e}" stroke-width="${view==='EH'?5:2.2}" stroke-opacity="${view==='EH'?0.45:1}" stroke-linejoin="round" data-g="inst-v"/>`;   /* combined: wide translucent v under thin i, so coincident curves (matched line) stay visible */
+  if(view!=='E')s+=`<path d="${path(ip.zi,1)}" fill="none" stroke="${FC.h}" stroke-width="2" stroke-linejoin="round" data-g="inst-i"/>`;
+  const xm=X(fa.z).toFixed(1);
+  s+=`<path d="M${xm} ${mt}V${mt+ph}" stroke="#44566b" stroke-width="1.2" stroke-dasharray="2 3" data-g="zmark"/>`;
+  if(view!=='H')s+=`<circle cx="${xm}" cy="${Y(fa.v).toFixed(1)}" r="4.2" fill="${FC.e}" stroke="#fff" stroke-width="1.5" data-g="dot-v"/>`;
+  if(view!=='E')s+=`<circle cx="${xm}" cy="${Y(fa.zi).toFixed(1)}" r="4.2" fill="${FC.h}" stroke="#fff" stroke-width="1.5" data-g="dot-i"/>`;
+  const yb=mt+ph;
+  for(const[f,a]of[[0,'start'],[0.5,'middle'],[1,'end']])s+=`<path d="M${X(L*f).toFixed(1)} ${yb}v4" stroke="#9db0c3"/>`+gT(X(L*f).toFixed(1),yb+16,fn_(L*f*1e3,L*1e3<10?2:1),{a:a,s:10.5,c:'#6a7f94',d:'xt'});
+  s+=gT(ml+pw/2,h-3,'Position z (mm):  0 = source  →  L = load',{a:'middle',s:11,c:'#587089',d:'xlabel'});
+  return `<svg class="fsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${cw} ${h}" role="img" aria-label="Instantaneous normalized field along the line with envelope and observation marker" data-view="flong">${s}</svg>`;
+}
+
+/* ---- readouts ---- */
+function fldRo(ctx,fa){
+  const nd=lv=>lv==='below'?' — below display threshold, not drawn':'';
+  const eD={out:'strip → both planes',in:'both planes → strip',none:fa.eLevel==='zero'?'none (v = 0)':'none (v ≈ 0, numerical zero)'}[fa.eDir]+(fa.eDir!=='none'?nd(fa.eLevel):''),
+        hD={ccw:'counter-clockwise (i toward +z)',cw:'clockwise (i toward −z)',none:fa.hLevel==='zero'?'none (i = 0)':'none (i ≈ 0, numerical zero)'}[fa.hDir]+(fa.hDir!=='none'?nd(fa.hLevel):'');
+  const hid=(fa.eZero||fa.hZero)&&fa.power!=='none'?' (one field is below the drawing threshold; sign taken from the underlying values)':'';
+  const pw={load:'v·i > 0: instantaneous power flows toward the load'+hid,source:'v·i < 0: instantaneous power flows back toward the source'+hid,none:(fa.powerLevel==='zero'?'v·i = 0 exactly':'v·i ≈ 0 (v or Zc·i is at round-off level, ≤ 1e-12)')+': no instantaneous power flow at this z'}[fa.power];
+  return card('v(z,φ), normalized',`<span id="fv-v">${fv_(fa.v)}</span>`,'= Re{V·e^(jφ)}')
+    +card('Zc·i(z,φ), normalized',`<span id="fv-i">${fv_(fa.zi)}</span>`,'= Re{Zc·I·e^(jφ)}')
+    +card('|V(z)| ∠ V',`${fv_(fa.magV)} ∠ ${fa.magV>1e-9?fa.argV.toFixed(1).replace('-','−')+'°':'—'}`,'phasor (SP.standingWave magnitude)')
+    +card('|Zc·I(z)| ∠ I',`${fv_(fa.magI)} ∠ ${fa.magI>1e-9?fa.argI.toFixed(1).replace('-','−')+'°':'—'}`,'phasor (SP.standingWave magnitude)')
+    +card('E-field direction',`<span id="fv-e" style="font-size:13px">${eD}</span>`,'follows sign of v')
+    +card('H-field circulation',`<span id="fv-h" style="font-size:13px">${hD}</span>`,'follows sign of i')
+    +`<div class="ro fld-pw" id="fv-pw" style="grid-column:1/-1;margin-top:0">${pw}</div>`;
+}
+const FLDCAP={E:'<span class="fld-cap e">Illustrative TEM E-field pattern — normalized, not a full-wave solution.</span>',
+  H:'<span class="fld-cap h">Illustrative TEM H-field pattern — normalized, not a full-wave solution.</span>'};
+function fldCapHtml(v){return v==='E'?FLDCAP.E:v==='H'?FLDCAP.H:FLDCAP.E+FLDCAP.H}
+function fldLegend(v){
+  const it=[];if(v!=='H')it.push(`<span><i class="key" style="background:${FC.e}"></i>E-field (arrows: direction of E)</span>`);
+  if(v!=='E')it.push(`<span><i class="key" style="background:${FC.h}"></i>H-field (circulation) and currents: ⊙ out of page (+z), ⊗ into page</span>`);
+  it.push(`<span><i class="key" style="background:${GC.cond}"></i>Signal strip</span><span><i class="key" style="background:${GC.gnd}"></i>Ground planes (return current i/2 each, opposite to the strip)</span>`);
+  return `<div class="lg fld-lg">${it.join('')}</div>`;
+}
+
+/* ---- draw / update (called by sliders, buttons and the animation frame) ---- */
+function fldDraw(anim){
+  const fig=document.getElementById('fldFig');if(!fig||!ran||!SIM)return;
+  const c=fldCtx(),fa=FP.fieldAt(c.ctx,fldZ(),FS.phase);if(!fa){fldHalt();return}
+  const W=FS.figW,cr=fldCross(W,fa,FS.view);fig.innerHTML=cr.svg;
+  const lg=document.getElementById('fldLong');if(lg)lg.innerHTML=fldLong(FS.longW,FS.longH,c.ctx,c.pr,fa,FS.view);
+  document.getElementById('fldRo').innerHTML=fldRo(c.ctx,fa);
+  const ph=document.getElementById('fldPh');if(ph){ph.value=String(Math.round(FS.phase));ph.setAttribute('aria-valuetext',fn_(FS.phase,0)+' degrees')}
+  document.getElementById('fldPhv').textContent=fn_(FS.phase,0)+'°';
+  document.getElementById('fldZv').textContent=fn_(fa.z*1e3,2)+' mm  ·  z/λg = '+fn_(fa.z/c.ctx.lam,3);
+  document.getElementById('fldZ').setAttribute('aria-valuetext',fn_(fa.z*1e3,2)+' millimetres');
+}
+function fldFreqInfo(){
+  const f=fAt(SIM.swIdx),d=SIM.fd,di=SIM.fdIn?Math.round((d-SIM.start)/(SIM.stop-SIM.start)*(SIM.n-1)):(d<SIM.start?0:SIM.n-1);
+  if(!SIM.fdIn)return SIM.swIdx===di?`Design f = ${fn_(d,3)} GHz is outside the sweep — nearest sweep sample shown`:`Design f = ${fn_(d,3)} GHz is outside the sweep`;
+  if(SIM.swIdx===di)return Math.abs(f-d)<1e-6?'Design frequency':`Nearest sweep sample to the design f = ${fn_(d,3)} GHz`;
+  return `Design f = ${fn_(d,3)} GHz`;
+}
+function viewField(cw){
+  const st=FP.checkState(SIM);
+  if(!st.ok)return `<div data-view="field"><div class="sim-err" role="alert">${esc(st.error)}</div></div>`;
+  const two=cw>=820,mid=cw>=560,c=fldCtx(),cs=fldCase(c.ctx),f=fAt(SIM.swIdx);
+  FS.figW=two?Math.floor((cw-12)*0.56):cw-18;FS.longW=two?cw-12-Math.floor((cw-12)*0.56)-18:cw-18;FS.longH=two?196:170;
+  const topCols=two?'auto minmax(0,1fr) minmax(0,1fr)':mid?'minmax(0,1fr) minmax(0,1fr)':'minmax(0,1fr)',segSpan=!two&&mid?'grid-column:1/-1':'';
+  const seg=['E','H','EH'].map(k=>`<button type="button" data-fview="${k}" aria-pressed="${FS.view===k}" class="${FS.view===k?'active':''}">${k==='E'?'Electric (E)':k==='H'?'Magnetic (H)':'Combined E + H'}</button>`).join('');
+  return `<div data-view="field" class="fld">
+  <div class="fld-top" style="grid-template-columns:${topCols}">
+    <div class="fld-c" style="${segSpan}"><span class="fld-k" id="fldSegL">Field view</span><div class="seg" role="group" aria-labelledby="fldSegL">${seg}</div></div>
+    <div class="fld-c"><label for="fldF"><b>Frequency (GHz)</b> <span id="fldFv">${fn_(f,3)} GHz</span></label><input type="range" id="fldF" min="0" max="${SIM.n-1}" step="1" value="${SIM.swIdx}" aria-valuetext="${fn_(f,3)} GHz"><div class="fld-sub"><span>${fn_(SIM.start,3)}</span><span id="fldFnote">${esc(fldFreqInfo())}</span><span>${fn_(SIM.stop,3)}</span></div></div>
+    <div class="fld-c"><label for="fldZ"><b>Position (mm)</b> <span id="fldZv"></span></label><input type="range" id="fldZ" min="0" max="1000" step="1" value="${FS.zk}"><div class="fld-sub"><button type="button" class="fld-link" id="fldZ0">z = 0 (source)</button><span id="fldLam">λg = ${fn_(c.ctx.lam*1e3,2)} mm · βL = ${fn_(c.ctx.beta*c.ctx.L*180/Math.PI,1)}°</span><button type="button" class="fld-link" id="fldZL">z = L (load)</button></div></div>
+  </div>
+  <div class="fld-case" id="fldCase"><b>${esc(cs.name)}.</b> ${esc(cs.txt)}</div>
+  <div class="fld-main" style="grid-template-columns:${two?'minmax(0,1.27fr) minmax(0,1fr)':'minmax(0,1fr)'}">
+    <div class="fld-fig"><div id="fldFig"></div><div id="fldCap" class="fld-capw">${fldCapHtml(FS.view)}</div><div id="fldLg">${fldLegend(FS.view)}</div></div>
+    <div class="fld-fig"><div class="fld-lt">Along the line at the selected phase — solid: instantaneous <i>v</i>(z,φ) and Z<sub>c</sub>·<i>i</i>(z,φ); dashed: ±envelope; dot: observation point</div><div id="fldLong"></div></div>
+  </div>
+  <div class="fld-bot" style="grid-template-columns:${two?'minmax(260px,320px) minmax(0,1fr)':'minmax(0,1fr)'}">
+    <div class="fld-c"><span class="fld-k">Time-phase animation (RF phase, not real-time playback)</span>
+      <div class="fld-btns" role="group" aria-label="Animation controls"><button type="button" class="fld-btn" id="fldPlay" aria-pressed="false">▶ Play</button><button type="button" class="fld-btn" id="fldPause" aria-pressed="true">❚❚ Pause</button><button type="button" class="fld-btn" id="fldReset">↺ Reset</button></div>
+      <label for="fldPh" style="margin-top:9px"><b>Time phase (degrees)</b> <span id="fldPhv">0°</span></label><input type="range" id="fldPh" min="0" max="360" step="1" value="0" aria-valuetext="0 degrees"><div class="fld-sub"><span>0°</span><span>180°</span><span>360°</span></div></div>
+    <div class="rcards fld-ro" id="fldRo"></div>
+  </div>
+  <div class="chart-note"><b>Model.</b> Time convention e<sup>jωt</sup>: v(z,φ) = Re{V(z)e<sup>jφ</sup>}, Z<sub>c</sub>·i(z,φ) = Re{Z<sub>c</sub>I(z)e<sup>jφ</sup>}, φ = ωt, with V(z) = e<sup>−γz</sup> + Γ<sub>L</sub>e<sup>−2γL</sup>e<sup>+γz</sup> and Z<sub>c</sub>I(z) = e<sup>−γz</sup> − Γ<sub>L</sub>e<sup>−2γL</sup>e<sup>+γz</sup> (incident amplitude 1 at z = 0; full scale 2) — the same γ and Γ<sub>L</sub> as the Standing Waves tab. These transmission-line relations are exact for the model; the transverse E/H drawings are <b>illustrative TEM patterns</b> whose strength follows v/2 and Z<sub>c</sub>·i/2. No V/m or A/m values are computed, and higher-order modes are not modelled.</div>
+  </div>`;
+}
+function attachField(){
+  const $f=id=>document.getElementById(id);
+  document.querySelectorAll('[data-fview]').forEach(b=>b.addEventListener('click',()=>{
+    FS.view=b.dataset.fview;document.querySelectorAll('[data-fview]').forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',on?'true':'false')});
+    $f('fldCap').innerHTML=fldCapHtml(FS.view);$f('fldLg').innerHTML=fldLegend(FS.view);fldDraw()}));
+  $f('fldF').addEventListener('input',e=>{
+    SIM.swIdx=+e.target.value;const f=fn_(fAt(SIM.swIdx),3),c=fldCtx();$f('fldFv').textContent=f+' GHz';e.target.setAttribute('aria-valuetext',f+' GHz');
+    $f('fldFnote').textContent=fldFreqInfo();$f('fldLam').textContent=`λg = ${fn_(c.ctx.lam*1e3,2)} mm · βL = ${fn_(c.ctx.beta*c.ctx.L*180/Math.PI,1)}°`;
+    const cs=fldCase(c.ctx);$f('fldCase').innerHTML=`<b>${esc(cs.name)}.</b> ${esc(cs.txt)}`;fldDraw()});
+  $f('fldZ').addEventListener('input',e=>{FS.zk=+e.target.value;fldDraw()});
+  $f('fldZ0').addEventListener('click',()=>{FS.zk=0;$f('fldZ').value='0';fldDraw()});
+  $f('fldZL').addEventListener('click',()=>{FS.zk=1000;$f('fldZ').value='1000';fldDraw()});
+  $f('fldPh').addEventListener('input',e=>{FS.phase=+e.target.value;fldDraw()});
+  $f('fldPlay').addEventListener('click',fldPlay);
+  $f('fldPause').addEventListener('click',fldHalt);
+  $f('fldReset').addEventListener('click',fldReset);
+  fldBtns();fldDraw();
+}
+/* STRIPLINE_FIELD_UI_END */
+
+function renderResult(){
+  if(!ran||!SIM)return;const r=$('result'),cw=Math.max(300,Math.floor(r.clientWidth)||800);resultW=cw;
+  const resume=FS.playing&&resultTab==='field'&&FS.simRef===SIM;fldHalt();
+  if(FS.simRef!==SIM){FS.phase=0;FS.cache=null;FS.simRef=SIM}
+  r.innerHTML=resultTab==='sparams'?viewS(cw):resultTab==='load'?viewLoad(cw):resultTab==='smith'?viewSmith(cw):resultTab==='swr'?viewSwr(cw):resultTab==='circuit'?viewCircuit():viewField(cw);
+  attachHover();
+  if(resultTab==='smith'){attachSmith();document.querySelectorAll('[data-sref]').forEach(b=>b.addEventListener('click',()=>{smithRef=b.dataset.sref;renderResult()}));
+    const a=$('shS'),b=$('shI');a.addEventListener('change',()=>{smithShow.s11=a.checked;renderResult()});b.addEventListener('change',()=>{smithShow.gin=b.checked;renderResult()})}
+  if(resultTab==='swr')attachSw();
+  if(resultTab==='field'){attachField();if(resume)fldPlay()}
+  if(resultTab==='load')document.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{
+    const p=b.dataset.pre,R=p==='short'?'0':p==='zc'?String(+SIM.line.Z0.toFixed(6)):p==='50'?'50':'1000000000';
+    $('loadR').value=R;$('loadX').value='0';compute();refreshSim()}));
+}
+for(let btn of document.querySelectorAll('[data-mode]'))btn.addEventListener('click',()=>{if(btn.dataset.mode==='analyse'&&mode==='synth'&&last&&last.ok&&last.out.W!==undefined)$('width').value=last.out.W.toFixed(4);mode=btn.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===btn));$('targetBox').classList.toggle('active',mode==='synth');$('widthBox').classList.toggle('active',mode==='analyse');showEmpty();compute()});
+for(let btn of document.querySelectorAll('[data-view]'))btn.addEventListener('click',()=>{view=btn.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===btn));renderGeo()});
+/* result-tab bar: WAI-ARIA tabs pattern — role=tab, aria-selected, roving tabindex, ←/→/Home/End; #result is the tabpanel */
+const RTABS=[...document.querySelectorAll('[data-result]')];
+function syncResultTabs(){RTABS.forEach(x=>{const on=x.dataset.result===resultTab;x.classList.toggle('active',on);x.setAttribute('role','tab');x.setAttribute('aria-selected',on?'true':'false');x.setAttribute('aria-controls','result');x.id='rt-'+x.dataset.result;x.tabIndex=on?0:-1});
+  const r=$('result');r.setAttribute('role','tabpanel');r.setAttribute('aria-labelledby','rt-'+resultTab)}
+function pickResultTab(btn,focus){resultTab=btn.dataset.result;syncResultTabs();if(focus)btn.focus();if(ran)renderResult()}
+RTABS.forEach((btn,i)=>{btn.addEventListener('click',()=>pickResultTab(btn,false));
+  btn.addEventListener('keydown',e=>{const k=e.key;let n=-1;if(k==='ArrowRight')n=(i+1)%RTABS.length;else if(k==='ArrowLeft')n=(i-1+RTABS.length)%RTABS.length;else if(k==='Home')n=0;else if(k==='End')n=RTABS.length-1;if(n>=0){e.preventDefault();pickResultTab(RTABS[n],true)}})});
+syncResultTabs();
+for(let el of document.querySelectorAll('#freq,#targetZ,#width,#er,#b,#len,#loadR,#loadX'))el.addEventListener('input',()=>{showEmpty();compute()});$('calculate').addEventListener('click',()=>{compute()});$('run').addEventListener('click',()=>{compute();refreshSim()});
+document.querySelectorAll('.field').forEach(f=>{const i=f.querySelector('input'),d=document.createElement('div');d.className='ferr';d.id='e-'+i.id;d.setAttribute('role','alert');f.appendChild(d)});
+$('efToggle').addEventListener('click',()=>{efield=!efield;renderGeo()});
+for(const el of document.querySelectorAll('#fstart,#fstop,#points,#tand,#tcond,#sigma'))el.addEventListener('input',()=>showEmpty());
+$('lossMode').addEventListener('change',()=>{syncSettings();showEmpty()});syncSettings();
+if('ResizeObserver' in window)new ResizeObserver(()=>{const w=Math.floor($('result').clientWidth);if(ran&&SIM&&w>0&&Math.abs(w-resultW)>2)renderResult()}).observe($('result'));
+if('ResizeObserver' in window)new ResizeObserver(()=>{const w=Math.floor($('geo').clientWidth-16);if(P&&w>0&&Math.abs(w-geoCW)>2)renderGeo()}).observe($('geo'));
+compute();
+</script>
+<script src="../assets/js/iframeResize.js"></script>
+        
+        </body></html>
