@@ -201,8 +201,7 @@ The simulation uses **50 Ω reference impedance at both ports**, regardless of t
 For a uniform line of length $L$, its transmission (ABCD) matrix is
 
 $$
-\begin{bmatrix}A&B\\C&D\end{bmatrix}
-=
+\begin{bmatrix}A&B\\C&D\end{bmatrix} =
 \begin{bmatrix}
 \cosh(\gamma L)&Z_c\sinh(\gamma L)\\
 \dfrac{\sinh(\gamma L)}{Z_c}&\cosh(\gamma L)
