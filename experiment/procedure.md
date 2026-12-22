@@ -1,25 +1,28 @@
 ## Procedure
 
-1. In **Design parameters** select **Design · target Z₀** and enter: frequency **3 GHz**, target impedance **50 Ω**, dielectric constant **2.2**, ground spacing **3.2 mm**, physical length **30 mm**, and load **50 + j0 Ω**.
+1. Click the  **Concept** tab to review the structure, key concepts, and model limitations. Read the explanation of impedance matching in **Why 50 Ω?** tab, then select **Design and Simulation**.
 
-2. Click **Update design** and note the calculated strip width **W**, characteristic impedance **Zc**, guided wavelength **λg**, and electrical length from the result cards.
+2. In **Design Parameters**, select **Design · target Z₀**. Set the design frequency to 3 GHz, target impedance to 50 Ω, dielectric constant to 2.2, ground spacing to 3.2 mm, and physical length to 30 mm.
 
-3. Select **Analysis · enter W**, enter the calculated strip width, and observe the resulting characteristic impedance. Compare it with the Design mode value.
+3. Under **Termination**, set load resistance to 50 Ω and load reactance to 0 Ω. Under **Frequency Sweep**, set Start frequency to 0.5 GHz, Stop frequency to 6 GHz and Number of points to 201. Under **Loss Settings**, keep **Dielectric + conductor**, tan δ = 0.0009, conductor thickness = 35 µm and conductivity = 58 MS/m.
 
-4. Explore **Cross-section** and **Top view** under **Stripline geometry**. Identify the conductor, dielectric, ground planes, and dimensions; switch the **E-field overlay** on and off.
+4. Click **Run Simulation**. Record the required strip width, characteristic impedance, guided wavelength and electrical length. Expand **Secondary results** to observe quarter wavelength, half wavelength, phase velocity and propagation delay.
 
-5. In **Simulation and characterization**, set **Start = 0.5 GHz**, **Stop = 6 GHz**, and **Points = 201**. Keep **Dielectric + conductor** as the loss model with **tan δ = 0.0009**, **t = 35 µm**, and **σ = 58 MS/m**.
+5. In **Geometry preview**, explore **3D View**, **Top View** and **Cross-section**. Identify the signal conductor, dielectric and two ground planes. In 3D View, drag to rotate the geometry; in Cross-section, toggle the **E-field overlay**.
 
-6. Click **Run simulation** to generate the results. Correct any highlighted inputs if a validation message appears.
+6. Select **Analysis · enter W**, use the strip width obtained in Step 4 and click **Run Simulation**. Compare the characteristic impedance with the Design mode result. Click **Reset** to restore the default inputs, then click **Run Simulation** again.
 
-7. Open **S-Parameters** and examine the **S₁₁** and **S₂₁** plots, return loss, and insertion loss. Compare the results using different loss models if required.
+7. Under **Results & analysis**, open **S-Parameters**. Examine the S₁₁ and S₂₁ plots and record return loss and insertion loss at the design frequency. Hover over the curves to inspect values at other frequencies.
 
-8. Open **Load & Impedance** and observe **ZL**, **Zin**, reflection coefficients, and **VSWR**. Compare matched, short-circuit, and open-circuit approximation settings.
+8. Open **Load & Impedance**. Observe load impedance, input impedance, reflection coefficients and VSWR for the matched load. Set load resistance to 100 Ω and reactance to 0 Ω in **Termination**, then click **Run Simulation** and compare the results. Try the **Short (0 Ω)** and **Open (10⁹ Ω)** presets.
 
-9. Open **Smith Chart** and inspect the reflection-coefficient traces and design-frequency marker for different load conditions.
+9. Restore the 100 Ω resistive load and run again. Open **Smith Chart** and inspect the two-port S₁₁ and terminated-line Γin traces. Compare **Reference 50 Ω** and **Reference Zc**. Repeat with a matched load to observe the trace near the chart centre.
 
-10. Open **Standing Waves** and change the frequency to observe the normalized voltage and current distributions along the stripline.
+10. Open **Standing Waves** and adjust the **Frequency** slider. Compare the normalized voltage and current distributions for matched and mismatched loads, rerunning after each manual input change.
 
-11. Open **Equivalent circuit** and identify the distributed transmission-line representation and its **R′, L′, G′, C′** parameters and RLGC section.
+11. Open **Equivalent circuit** and identify the distributed RLGC section. Record R′, L′, G′ and C′ at the design frequency. Select **Lossless (ideal)** under **Loss Settings**, run again and compare the circuit and transmission losses with the lossy case.
 
-12. Open **Field distribution**; select **E-field**, **H-field**, or **Combined E + H**. Adjust frequency, position, and time phase (or use **Play/Pause/Reset**) to observe the field behaviour, and record your observations.
+12. Restore the desired load and loss settings and run again. Open **Field distribution** and select **Electric (E)**, **Magnetic (H)** or **Combined E + H**. Adjust **Frequency**, **Position** and **Time phase**, or use **Play**, **Pause** and **Reset** to observe the illustrative fields. Record your observations.
+
+
+
