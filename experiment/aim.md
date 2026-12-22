@@ -1,1 +1,1 @@
-### Design a 50 Ω stripline, explore its cross-section, and study guided wavelength, impedance and transmission characteristics.
+To design and characterize a stripline and observe its characteristic impedance, guided wavelength, S-parameters, load behaviour, equivalent circuit, and illustrative E/H-field distribution.
